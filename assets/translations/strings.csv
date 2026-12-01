@@ -23,6 +23,7 @@ Sv %d,Sv %d,Lv %d
 Önce %s ve %s max,Önce %s ve %s max,Max %s and %s first
 Karakter,Karakter,Character
 Tabanca,Tabanca,Pistol
+Tabancayı açar,Tabancayı açar,Unlocks the pistol
 Işın Kılıcı,Işın Kılıcı,Lightsaber
 Hareket Hızı,Hareket Hızı,Move Speed
 Hareket hızı +0.5,Hareket hızı +0.5,Move speed +0.5
@@ -77,8 +78,8 @@ Kılıç vuruşu 2 düşmana seker,Kılıç vuruşu 2 düşmana seker,Saber hits
 Şimşek Bumerangı,Şimşek Bumerangı,Thunder Boomerang
 Bumerang vuruşu 2 düşmana seker,Bumerang vuruşu 2 düşmana seker,Boomerang hits chain to 2 enemies
 Asker,Asker,Soldier
-Şövalye,Şövalye,Knight
+Işın Keşişi,Işın Keşişi,Saber Monk
 Büyücü,Büyücü,Wizard
 Dengeli. Tabancayla başlar.,Dengeli. Tabancayla başlar.,Balanced. Starts with a pistol.
-"+1 can, yavaş atış. Işın kılıcıyla başlar.","+1 can, yavaş atış. Işın kılıcıyla başlar.","+1 health, slow fire. Starts with a lightsaber."
++1 can. Işın kılıcıyla başlar.,+1 can. Işın kılıcıyla başlar.,+1 health. Starts with the lightsaber.
 "-1 can, hızlı. Yıldırımla başlar.","-1 can, hızlı. Yıldırımla başlar.","-1 health, fast. Starts with lightning."

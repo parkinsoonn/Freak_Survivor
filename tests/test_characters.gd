@@ -26,6 +26,10 @@ func _initialize() -> void:
 				if other.get("requires") == id:
 					assert(not shop.is_locked(other), other.id)
 
+	# Sadece asker tabancayla başlar
+	for character in Characters.LIST:
+		assert(character.start_upgrades.has("pistol") == (character.id == "asker"), character.id)
+
 	# Bilinmeyen id → ilk karakter (asker)
 	assert(Characters.find("yok").id == "asker")
 
