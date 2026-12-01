@@ -42,6 +42,15 @@ func _initialize() -> void:
 	assert(shop.buy(_find("saber"), 9999) > 0)
 	assert(shop.buy(saber_speed, 9999) > 0)
 
+	# Tabanca geliştirmeleri tabanca açılmadan alınamaz
+	var fire_rate := _find("fire_rate")
+	var bullet_count := _find("bullet_count")
+	assert(shop.is_locked(fire_rate) and shop.is_locked(bullet_count))
+	assert(shop.buy(fire_rate, 9999) == -1)
+	assert(shop.buy(_find("pistol"), 9999) > 0)
+	assert(not shop.is_locked(fire_rate) and not shop.is_locked(bullet_count))
+	assert(shop.buy(bullet_count, 9999) > 0)
+
 	# Evrim, iki ana geliştirme de max olmadan alınamaz
 	var storm := _find("storm_saber")
 	var lightning := _find("lightning")

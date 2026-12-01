@@ -19,6 +19,7 @@ const Characters = preload("res://scripts/characters.gd")
 @export var bullet_speed := 20.0 # birim/sn
 @export var bullet_size := 1.0 # Sprite + collider ölçeği
 var bullet_pierce := 0 # Plazma Mermi evrimi
+var pistol_unlocked := false # Asker dışındakiler marketten alana kadar ateş edemez
 
 @export var bullet_scene: PackedScene
 @export var shoot_sound: AudioStream
@@ -130,7 +131,7 @@ func _process(delta: float) -> void:
 	if not fire_held:
 		_fire_locked = false
 
-	if fire_held and not _fire_locked and _clock >= _next_fire_time:
+	if pistol_unlocked and fire_held and not _fire_locked and _clock >= _next_fire_time:
 		_shoot()
 		_next_fire_time = _clock + fire_rate
 
@@ -284,6 +285,10 @@ func increase_speed(amount: float) -> void:
 func increase_pickup_radius(amount: float) -> void:
 	pickup_radius += amount
 	_pickup_shape.shape.radius = pickup_radius * Settings.UNIT
+
+
+func unlock_pistol(_amount: int) -> void:
+	pistol_unlocked = true
 
 
 func add_bullet(amount: int) -> void:
