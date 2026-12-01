@@ -46,7 +46,7 @@ var _style_max := _card_style(3)
 func _ready() -> void:
 	_game_manager = get_tree().get_first_node_in_group("game_manager")
 
-	var tab_bar: HBoxContainer
+	var tab_bar: HBoxContainer = null
 	for category in Upgrades.CATEGORIES:
 		var cards := _vbox()
 		for upgrade in Upgrades.LIST:
