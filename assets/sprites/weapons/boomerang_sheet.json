@@ -1,0 +1,9 @@
+{"frames":[
+  {"filename":"spin_0","frame":{"x":0,"y":0,"w":16,"h":16},"duration":50},
+  {"filename":"spin_1","frame":{"x":16,"y":0,"w":16,"h":16},"duration":50},
+  {"filename":"spin_2","frame":{"x":32,"y":0,"w":16,"h":16},"duration":50},
+  {"filename":"spin_3","frame":{"x":48,"y":0,"w":16,"h":16},"duration":50}
+],
+"meta":{"app":"Aseprite","image":"boomerang_sheet.png","format":"RGBA8888","size":{"w":64,"h":16},"frameSize":{"w":16,"h":16},"layout":"one row per tag","frameTags":[
+  {"name":"spin","from":0,"to":3,"direction":"forward","row":0,"durations":[50,50,50,50]}
+]}}

@@ -13,6 +13,7 @@ const ICONS := [
 	"kilic_adedi", "donus_hizi", "kilic_boyutu", "yorunge",
 	"yetenek", "bariyer_sure", "bariyer_bekleme", "bomba_bekleme",
 	"yildirim", "zincir", "yildirim_hiz", "yildirim_menzil",
+	"bumerang", "bumerang_adet", "bumerang_hiz", "bumerang_menzil", "bumerang_boyut",
 ]
 
 # tab = true: silahlar marketteki tek "Silahlar" sütununda sekme olarak gösterilir
@@ -22,6 +23,7 @@ const CATEGORIES := [
 	{ id = "silah", name = "Tabanca", icon = "tabanca", tab = true },
 	{ id = "isin_kilici", name = "Işın Kılıcı", icon = "isin_kilici", tab = true },
 	{ id = "yildirim", name = "Yıldırım", icon = "yildirim", tab = true },
+	{ id = "bumerang", name = "Bumerang", icon = "bumerang", tab = true },
 ]
 
 const LIST := [
@@ -86,6 +88,19 @@ const LIST := [
 	{ id = "lightning_range", category = "yildirim", name = "Menzil", icon = "yildirim_menzil",
 		desc = "Yıldırım menzili +1", base_cost = 15, cost_growth = 1.35, max_level = 4, requires = "lightning",
 		target = "Player/LightningCaster", method = "increase_range", amount = 1.0 },
+
+	{ id = "boomerang", category = "bumerang", name = "Bumerang", icon = "bumerang_adet",
+		desc = "Bumerangı açar, sonra +1 bumerang", base_cost = 40, cost_growth = 1.5, max_level = 5,
+		target = "Player/BoomerangThrower", method = "add_boomerang", amount = 1 },
+	{ id = "boomerang_rate", category = "bumerang", name = "Atış Aralığı", icon = "bumerang_hiz",
+		desc = "Atış aralığı -0.3 sn", base_cost = 18, cost_growth = 1.4, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "decrease_interval", amount = 0.3 },
+	{ id = "boomerang_range", category = "bumerang", name = "Menzil", icon = "bumerang_menzil",
+		desc = "Bumerang menzili +1", base_cost = 15, cost_growth = 1.35, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "increase_range", amount = 1.0 },
+	{ id = "boomerang_size", category = "bumerang", name = "Bumerang Boyutu", icon = "bumerang_boyut",
+		desc = "Bumerang boyutu +%20", base_cost = 20, cost_growth = 1.4, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "increase_size", amount = 0.2 },
 ]
 
 # Run boyunca alınan seviyeler (id → seviye); kaydedilmez

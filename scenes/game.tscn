@@ -10,10 +10,12 @@
 [ext_resource type="AudioStream" uid="uid://bc0jrhv220d3a" path="res://assets/audio/sfx/barrier.ogg" id="a_barrier"]
 [ext_resource type="AudioStream" uid="uid://du1b4i2x7vpbk" path="res://assets/audio/sfx/lightning.ogg" id="a_lightning"]
 [ext_resource type="AudioStream" uid="uid://5h2oohg5cokt" path="res://assets/audio/sfx/buy.ogg" id="a_buy"]
+[ext_resource type="AudioStream" uid="uid://td5febh3ou4g" path="res://assets/audio/sfx/boomerang.ogg" id="a_boomerang"]
 [ext_resource type="SpriteFrames" uid="uid://bejl4di0xm3f7" path="res://assets/sprites/skills/barrier_frames.tres" id="f_barrier"]
 [ext_resource type="SpriteFrames" uid="uid://b2eu3ynbcowb" path="res://assets/sprites/map/decor_frames.tres" id="f_decor"]
 [ext_resource type="SpriteFrames" uid="uid://tcwcr1csembq" path="res://assets/sprites/merchant/merchant_frames.tres" id="f_merchant"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_ucube.tscn" id="p_boss"]
+[ext_resource type="PackedScene" path="res://scenes/boomerang.tscn" id="p_boomerang"]
 [ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="p_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/death_effect.tscn" id="p_death_effect"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/fare.tscn" id="p_fare"]
@@ -35,6 +37,7 @@
 [ext_resource type="Script" uid="uid://cpavgu8xtb7rm" path="res://scripts/game_manager.gd" id="s_game_manager"]
 [ext_resource type="Script" uid="uid://bjerw6sbaljy0" path="res://scripts/player_health.gd" id="s_health"]
 [ext_resource type="Script" uid="uid://2jbgnmnb5xmr" path="res://scripts/lightning_caster.gd" id="s_lightning"]
+[ext_resource type="Script" path="res://scripts/boomerang_thrower.gd" id="s_boomerang"]
 [ext_resource type="Script" uid="uid://b30be7vkr64uk" path="res://scripts/player_controller.gd" id="s_player"]
 [ext_resource type="Script" uid="uid://blfmk0v3kupmj" path="res://scripts/saber_orbit.gd" id="s_saber_orbit"]
 [ext_resource type="Script" uid="uid://b6ptapypslfvx" path="res://scripts/shop_panel.gd" id="s_shop"]
@@ -281,6 +284,11 @@ saber_scene = ExtResource("p_saber")
 script = ExtResource("s_lightning")
 spark_scene = ExtResource("p_spark")
 strike_sound = ExtResource("a_lightning")
+
+[node name="BoomerangThrower" type="Node2D" parent="Player" unique_id=1840273915]
+script = ExtResource("s_boomerang")
+boomerang_scene = ExtResource("p_boomerang")
+throw_sound = ExtResource("a_boomerang")
 
 [node name="DashTrail" type="Line2D" parent="Player" unique_id=1565581710]
 z_index = -1

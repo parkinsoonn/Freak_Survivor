@@ -61,3 +61,10 @@ Yıldırım,Yıldırım,Lightning
 Çakma aralığı -0.25 sn,Çakma aralığı -0.25 sn,Strike delay -0.25 s
 Menzil,Menzil,Range
 Yıldırım menzili +1,Yıldırım menzili +1,Lightning range +1
+Bumerang,Bumerang,Boomerang
+"Bumerangı açar, sonra +1 bumerang","Bumerangı açar, sonra +1 bumerang","Unlocks it, then +1 boomerang"
+Atış Aralığı,Atış Aralığı,Throw Rate
+Atış aralığı -0.3 sn,Atış aralığı -0.3 sn,Throw delay -0.3 s
+Bumerang menzili +1,Bumerang menzili +1,Boomerang range +1
+Bumerang Boyutu,Bumerang Boyutu,Boomerang Size
+Bumerang boyutu +%20,Bumerang boyutu +%20,Boomerang size +20%
