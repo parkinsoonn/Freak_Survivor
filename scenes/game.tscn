@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://c17fuu8pfdbpf"]
 
+[ext_resource type="AudioStream" uid="uid://bc0jrhv220d3a" path="res://assets/audio/sfx/barrier.ogg" id="a_barrier"]
+[ext_resource type="AudioStream" uid="uid://td5febh3ou4g" path="res://assets/audio/sfx/boomerang.ogg" id="a_boomerang"]
+[ext_resource type="AudioStream" uid="uid://5h2oohg5cokt" path="res://assets/audio/sfx/buy.ogg" id="a_buy"]
+[ext_resource type="AudioStream" uid="uid://bs4c3spk1y2li" path="res://assets/audio/damage_taken.mp3" id="a_damage"]
+[ext_resource type="AudioStream" uid="uid://bo3svk86odup" path="res://assets/audio/sfx/dash.ogg" id="a_dash"]
 [ext_resource type="AudioStream" uid="uid://dqb3td6rvkrvv" path="res://assets/audio/enemy_death.mp3" id="a_enemy_death"]
 [ext_resource type="AudioStream" uid="uid://ckyqkptskdven" path="res://assets/audio/death.mp3" id="a_game_over"]
-[ext_resource type="AudioStream" uid="uid://vdtxa3vrfkkh" path="res://assets/audio/bg_music.mp3" id="a_music"]
-[ext_resource type="AudioStream" uid="uid://buh1nuysfoowx" path="res://assets/audio/gun_shot.mp3" id="a_shot"]
-[ext_resource type="AudioStream" uid="uid://bs4c3spk1y2li" path="res://assets/audio/damage_taken.mp3" id="a_damage"]
-[ext_resource type="AudioStream" uid="uid://bnnfxg4017gc6" path="res://assets/audio/sfx/nuke.ogg" id="a_nuke"]
-[ext_resource type="AudioStream" uid="uid://bo3svk86odup" path="res://assets/audio/sfx/dash.ogg" id="a_dash"]
-[ext_resource type="AudioStream" uid="uid://bc0jrhv220d3a" path="res://assets/audio/sfx/barrier.ogg" id="a_barrier"]
 [ext_resource type="AudioStream" uid="uid://du1b4i2x7vpbk" path="res://assets/audio/sfx/lightning.ogg" id="a_lightning"]
-[ext_resource type="AudioStream" uid="uid://5h2oohg5cokt" path="res://assets/audio/sfx/buy.ogg" id="a_buy"]
-[ext_resource type="AudioStream" uid="uid://td5febh3ou4g" path="res://assets/audio/sfx/boomerang.ogg" id="a_boomerang"]
+[ext_resource type="AudioStream" uid="uid://vdtxa3vrfkkh" path="res://assets/audio/bg_music.mp3" id="a_music"]
+[ext_resource type="AudioStream" uid="uid://bnnfxg4017gc6" path="res://assets/audio/sfx/nuke.ogg" id="a_nuke"]
+[ext_resource type="AudioStream" uid="uid://buh1nuysfoowx" path="res://assets/audio/gun_shot.mp3" id="a_shot"]
 [ext_resource type="SpriteFrames" uid="uid://bejl4di0xm3f7" path="res://assets/sprites/skills/barrier_frames.tres" id="f_barrier"]
 [ext_resource type="SpriteFrames" uid="uid://b2eu3ynbcowb" path="res://assets/sprites/map/decor_frames.tres" id="f_decor"]
 [ext_resource type="SpriteFrames" uid="uid://tcwcr1csembq" path="res://assets/sprites/merchant/merchant_frames.tres" id="f_merchant"]
+[ext_resource type="PackedScene" path="res://scenes/boomerang.tscn" id="p_boomerang"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_ucube.tscn" id="p_boss"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_rahip.tscn" id="p_boss_rahip"]
-[ext_resource type="PackedScene" path="res://scenes/boomerang.tscn" id="p_boomerang"]
 [ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="p_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/death_effect.tscn" id="p_death_effect"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/fare.tscn" id="p_fare"]
@@ -32,13 +32,13 @@
 [ext_resource type="PackedScene" path="res://scenes/lightning_spark.tscn" id="p_spark"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/zombi.tscn" id="p_zombi"]
 [ext_resource type="Script" uid="uid://dqucgx4cag7j7" path="res://scripts/infinite_background.gd" id="s_background"]
+[ext_resource type="Script" uid="uid://3pkanjm5qpbu" path="res://scripts/boomerang_thrower.gd" id="s_boomerang"]
 [ext_resource type="Script" uid="uid://coxe0ctqll5hy" path="res://scripts/boss_bar.gd" id="s_boss_bar"]
 [ext_resource type="Script" uid="uid://c3byfsqsl0y3p" path="res://scripts/camera_controller.gd" id="s_camera"]
 [ext_resource type="Script" uid="uid://dnmdaicvkp3wd" path="res://scripts/decor_scatter.gd" id="s_decor"]
 [ext_resource type="Script" uid="uid://cpavgu8xtb7rm" path="res://scripts/game_manager.gd" id="s_game_manager"]
 [ext_resource type="Script" uid="uid://bjerw6sbaljy0" path="res://scripts/player_health.gd" id="s_health"]
 [ext_resource type="Script" uid="uid://2jbgnmnb5xmr" path="res://scripts/lightning_caster.gd" id="s_lightning"]
-[ext_resource type="Script" path="res://scripts/boomerang_thrower.gd" id="s_boomerang"]
 [ext_resource type="Script" uid="uid://b30be7vkr64uk" path="res://scripts/player_controller.gd" id="s_player"]
 [ext_resource type="Script" uid="uid://blfmk0v3kupmj" path="res://scripts/saber_orbit.gd" id="s_saber_orbit"]
 [ext_resource type="Script" uid="uid://b6ptapypslfvx" path="res://scripts/shop_panel.gd" id="s_shop"]
@@ -273,8 +273,8 @@ shape = SubResource("player_shape")
 
 [node name="Health" type="Node" parent="Player" unique_id=288893415 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("s_health")
-health_bar = NodePath("../../UI/Healthbar")
 damage_sound = ExtResource("a_damage")
+health_bar = NodePath("../../UI/Healthbar")
 fill_textures = Array[Texture2D]([SubResource("health_bar"), SubResource("health_bar_mid"), SubResource("health_bar_low")])
 
 [node name="SaberOrbit" type="Node2D" parent="Player" unique_id=164857793]
