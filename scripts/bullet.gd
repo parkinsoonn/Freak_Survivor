@@ -4,6 +4,7 @@ extends Area2D
 @export var speed := 20.0
 
 var direction := Vector2.UP
+var pierce := 0 # İlk vuruştan sonra delip geçebileceği düşman sayısı (Plazma Mermi)
 
 var _has_hit := false
 var _life := 3.0
@@ -28,5 +29,8 @@ func _on_body_entered(body: Node) -> void:
 
 	# Bu düşmanı aynı karede başka bir mermi zaten öldürdüyse mermi boşa harcanmasın
 	if _game_manager.hit_enemy(body):
+		if pierce > 0:
+			pierce -= 1
+			return
 		_has_hit = true
 		queue_free()

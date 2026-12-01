@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cv4nvv2eo2yvx" path="res://scripts/gold_pickup.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/gold_coin_sheet.png" id="2"]
+[ext_resource type="AudioStream" uid="uid://eeepowc8uwbf" path="res://assets/audio/sfx/gold.ogg" id="3"]
 
 [sub_resource type="AtlasTexture" id="spin0"]
 atlas = ExtResource("2")
@@ -72,6 +73,7 @@ radius = 14.0
 
 [node name="gold" type="Area2D"]
 script = ExtResource("1")
+pickup_sound = ExtResource("3")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(2, 2)

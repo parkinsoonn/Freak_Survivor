@@ -4,6 +4,7 @@ extends RefCounted
 # target: sahne köküne göre node yolu; satın alınınca target.call(method, amount) çağrılır.
 # Fiyat = round(base_cost * cost_growth ^ seviye). max_level 0 = sınırsız.
 # requires: o id en az 1 kez alınmadan bu kayıt alınamaz.
+# requires_max: listedeki her id max seviyeye ulaşmadan bu kayıt alınamaz (silah evrimleri).
 
 # upgrade_icons.png'deki 16x16 karelerin sırası
 const ICONS := [
@@ -13,6 +14,8 @@ const ICONS := [
 	"kilic_adedi", "donus_hizi", "kilic_boyutu", "yorunge",
 	"yetenek", "bariyer_sure", "bariyer_bekleme", "bomba_bekleme",
 	"yildirim", "zincir", "yildirim_hiz", "yildirim_menzil",
+	"bumerang", "bumerang_adet", "bumerang_hiz", "bumerang_menzil", "bumerang_boyut",
+	"evrim", "plazma_mermi", "firtina_kilici", "simsek_bumerang",
 ]
 
 # tab = true: silahlar marketteki tek "Silahlar" sütununda sekme olarak gösterilir
@@ -22,6 +25,8 @@ const CATEGORIES := [
 	{ id = "silah", name = "Tabanca", icon = "tabanca", tab = true },
 	{ id = "isin_kilici", name = "Işın Kılıcı", icon = "isin_kilici", tab = true },
 	{ id = "yildirim", name = "Yıldırım", icon = "yildirim", tab = true },
+	{ id = "bumerang", name = "Bumerang", icon = "bumerang", tab = true },
+	{ id = "evrim", name = "Evrim", icon = "evrim", tab = true },
 ]
 
 const LIST := [
@@ -51,17 +56,20 @@ const LIST := [
 		desc = "Bomba bekleme süresi -8 sn", base_cost = 25, cost_growth = 1.5, max_level = 4,
 		target = "Player", method = "decrease_nuke_cooldown", amount = 8.0 },
 
+	{ id = "pistol", category = "silah", name = "Tabanca", icon = "tabanca",
+		desc = "Tabancayı açar", base_cost = 30, cost_growth = 1.0, max_level = 1,
+		target = "Player", method = "unlock_pistol", amount = 1 },
 	{ id = "fire_rate", category = "silah", name = "Atış Hızı", icon = "atis_hizi",
-		desc = "Atışlar arası süre -0.02 sn", base_cost = 15, cost_growth = 1.35, max_level = 5,
+		desc = "Atışlar arası süre -0.02 sn", base_cost = 15, cost_growth = 1.35, max_level = 5, requires = "pistol",
 		target = "Player", method = "increase_fire_rate", amount = 0.02 },
 	{ id = "bullet_count", category = "silah", name = "Mermi Adedi", icon = "mermi_adedi",
-		desc = "Her atışta +1 mermi", base_cost = 40, cost_growth = 1.7, max_level = 4,
+		desc = "Her atışta +1 mermi", base_cost = 40, cost_growth = 1.7, max_level = 4, requires = "pistol",
 		target = "Player", method = "add_bullet", amount = 1 },
 	{ id = "bullet_speed", category = "silah", name = "Mermi Hızı", icon = "mermi_hizi",
-		desc = "Mermi hızı +4", base_cost = 10, cost_growth = 1.3, max_level = 5,
+		desc = "Mermi hızı +4", base_cost = 10, cost_growth = 1.3, max_level = 5, requires = "pistol",
 		target = "Player", method = "increase_bullet_speed", amount = 4.0 },
 	{ id = "bullet_size", category = "silah", name = "Mermi Boyutu", icon = "mermi_boyutu",
-		desc = "Mermi boyutu +%25", base_cost = 15, cost_growth = 1.4, max_level = 4,
+		desc = "Mermi boyutu +%25", base_cost = 15, cost_growth = 1.4, max_level = 4, requires = "pistol",
 		target = "Player", method = "increase_bullet_size", amount = 0.25 },
 
 	{ id = "saber", category = "isin_kilici", name = "Işın Kılıcı", icon = "kilic_adedi",
@@ -86,6 +94,32 @@ const LIST := [
 	{ id = "lightning_range", category = "yildirim", name = "Menzil", icon = "yildirim_menzil",
 		desc = "Yıldırım menzili +1", base_cost = 15, cost_growth = 1.35, max_level = 4, requires = "lightning",
 		target = "Player/LightningCaster", method = "increase_range", amount = 1.0 },
+
+	{ id = "boomerang", category = "bumerang", name = "Bumerang", icon = "bumerang_adet",
+		desc = "Bumerangı açar, sonra +1 bumerang", base_cost = 40, cost_growth = 1.5, max_level = 5,
+		target = "Player/BoomerangThrower", method = "add_boomerang", amount = 1 },
+	{ id = "boomerang_rate", category = "bumerang", name = "Atış Aralığı", icon = "bumerang_hiz",
+		desc = "Atış aralığı -0.3 sn", base_cost = 18, cost_growth = 1.4, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "decrease_interval", amount = 0.3 },
+	{ id = "boomerang_range", category = "bumerang", name = "Menzil", icon = "bumerang_menzil",
+		desc = "Bumerang menzili +1", base_cost = 15, cost_growth = 1.35, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "increase_range", amount = 1.0 },
+	{ id = "boomerang_size", category = "bumerang", name = "Bumerang Boyutu", icon = "bumerang_boyut",
+		desc = "Bumerang boyutu +%20", base_cost = 20, cost_growth = 1.4, max_level = 4, requires = "boomerang",
+		target = "Player/BoomerangThrower", method = "increase_size", amount = 0.2 },
+
+	{ id = "plasma_bullet", category = "evrim", name = "Plazma Mermi", icon = "plazma_mermi",
+		desc = "Mermiler 3 düşmanı deler", base_cost = 120, cost_growth = 1.0, max_level = 1,
+		requires_max = ["bullet_count", "saber"],
+		target = "Player", method = "evolve_plasma_bullet", amount = 3 },
+	{ id = "storm_saber", category = "evrim", name = "Fırtına Kılıcı", icon = "firtina_kilici",
+		desc = "Kılıç vuruşu 2 düşmana seker", base_cost = 140, cost_growth = 1.0, max_level = 1,
+		requires_max = ["saber", "lightning"],
+		target = "Player/SaberOrbit", method = "evolve_storm_saber", amount = 2 },
+	{ id = "thunder_boomerang", category = "evrim", name = "Şimşek Bumerangı", icon = "simsek_bumerang",
+		desc = "Bumerang vuruşu 2 düşmana seker", base_cost = 140, cost_growth = 1.0, max_level = 1,
+		requires_max = ["boomerang", "lightning"],
+		target = "Player/BoomerangThrower", method = "evolve_thunder_boomerang", amount = 2 },
 ]
 
 # Run boyunca alınan seviyeler (id → seviye); kaydedilmez
@@ -105,7 +139,19 @@ func is_max(upgrade: Dictionary) -> bool:
 
 
 func is_locked(upgrade: Dictionary) -> bool:
-	return upgrade.has("requires") and levels.get(upgrade.requires, 0) == 0
+	if upgrade.has("requires") and levels.get(upgrade.requires, 0) == 0:
+		return true
+	for id: String in upgrade.get("requires_max", []):
+		if not is_max(find(id)):
+			return true
+	return false
+
+
+static func find(id: String) -> Dictionary:
+	for upgrade in LIST:
+		if upgrade.id == id:
+			return upgrade
+	return {}
 
 
 func can_buy(upgrade: Dictionary, gold: int) -> bool:
@@ -117,5 +163,10 @@ func buy(upgrade: Dictionary, gold: int) -> int:
 	if not can_buy(upgrade, gold):
 		return -1
 	var price := cost(upgrade)
-	levels[upgrade.id] = level(upgrade) + 1
+	grant(upgrade)
 	return price
+
+
+# Altın ve kilit kontrolü olmadan +1 seviye (karakterin başlangıç silahı)
+func grant(upgrade: Dictionary) -> void:
+	levels[upgrade.id] = level(upgrade) + 1

@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var value := 1
+@export var pickup_sound: AudioStream
 
 var _game_manager: Node
 
@@ -31,4 +32,5 @@ func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		if _game_manager:
 			_game_manager.add_gold(value)
+			if pickup_sound: _game_manager.play_sound(pickup_sound, 0.15, 50)
 		queue_free()

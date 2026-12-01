@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/saber.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/isin_kilici.png" id="2"]
 [ext_resource type="Script" path="res://scripts/trail.gd" id="3"]
+[ext_resource type="AudioStream" uid="uid://rosm3e51f8a8" path="res://assets/audio/sfx/saber_hit.ogg" id="4"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(11.52, 61.44)
@@ -17,6 +18,7 @@ colors = PackedColorArray(0.54901963, 0, 1, 0, 0.7490196, 0.3019608, 1, 0.8)
 [node name="isin_kilici" type="Area2D"]
 monitorable = false
 script = ExtResource("1")
+hit_sound = ExtResource("4")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 z_index = 5

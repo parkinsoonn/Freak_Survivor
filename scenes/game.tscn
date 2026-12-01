@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://c17fuu8pfdbpf"]
 
+[ext_resource type="AudioStream" uid="uid://bc0jrhv220d3a" path="res://assets/audio/sfx/barrier.ogg" id="a_barrier"]
+[ext_resource type="AudioStream" uid="uid://td5febh3ou4g" path="res://assets/audio/sfx/boomerang.ogg" id="a_boomerang"]
+[ext_resource type="AudioStream" uid="uid://5h2oohg5cokt" path="res://assets/audio/sfx/buy.ogg" id="a_buy"]
+[ext_resource type="AudioStream" uid="uid://bs4c3spk1y2li" path="res://assets/audio/damage_taken.mp3" id="a_damage"]
+[ext_resource type="AudioStream" uid="uid://bo3svk86odup" path="res://assets/audio/sfx/dash.ogg" id="a_dash"]
 [ext_resource type="AudioStream" uid="uid://dqb3td6rvkrvv" path="res://assets/audio/enemy_death.mp3" id="a_enemy_death"]
 [ext_resource type="AudioStream" uid="uid://ckyqkptskdven" path="res://assets/audio/death.mp3" id="a_game_over"]
+[ext_resource type="AudioStream" uid="uid://du1b4i2x7vpbk" path="res://assets/audio/sfx/lightning.ogg" id="a_lightning"]
 [ext_resource type="AudioStream" uid="uid://vdtxa3vrfkkh" path="res://assets/audio/bg_music.mp3" id="a_music"]
+[ext_resource type="AudioStream" uid="uid://bnnfxg4017gc6" path="res://assets/audio/sfx/nuke.ogg" id="a_nuke"]
 [ext_resource type="AudioStream" uid="uid://buh1nuysfoowx" path="res://assets/audio/gun_shot.mp3" id="a_shot"]
 [ext_resource type="SpriteFrames" uid="uid://bejl4di0xm3f7" path="res://assets/sprites/skills/barrier_frames.tres" id="f_barrier"]
 [ext_resource type="SpriteFrames" uid="uid://b2eu3ynbcowb" path="res://assets/sprites/map/decor_frames.tres" id="f_decor"]
 [ext_resource type="SpriteFrames" uid="uid://tcwcr1csembq" path="res://assets/sprites/merchant/merchant_frames.tres" id="f_merchant"]
+[ext_resource type="PackedScene" path="res://scenes/boomerang.tscn" id="p_boomerang"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_ucube.tscn" id="p_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_rahip.tscn" id="p_boss_rahip"]
 [ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="p_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/death_effect.tscn" id="p_death_effect"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/fare.tscn" id="p_fare"]
@@ -23,6 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/lightning_spark.tscn" id="p_spark"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/zombi.tscn" id="p_zombi"]
 [ext_resource type="Script" uid="uid://dqucgx4cag7j7" path="res://scripts/infinite_background.gd" id="s_background"]
+[ext_resource type="Script" uid="uid://3pkanjm5qpbu" path="res://scripts/boomerang_thrower.gd" id="s_boomerang"]
 [ext_resource type="Script" uid="uid://coxe0ctqll5hy" path="res://scripts/boss_bar.gd" id="s_boss_bar"]
 [ext_resource type="Script" uid="uid://c3byfsqsl0y3p" path="res://scripts/camera_controller.gd" id="s_camera"]
 [ext_resource type="Script" uid="uid://dnmdaicvkp3wd" path="res://scripts/decor_scatter.gd" id="s_decor"]
@@ -213,7 +223,7 @@ min_spawn_interval = 0.3
 spawn_radius = 23.0
 mini_boss_scene = ExtResource("p_golem")
 mini_boss_every = 3
-boss_scene = ExtResource("p_boss")
+boss_scenes = Array[PackedScene]([ExtResource("p_boss"), ExtResource("p_boss_rahip")])
 
 [node name="WaveManager" type="Node" parent="." unique_id=1423100723 node_paths=PackedStringArray("spawner", "wave_text", "wave_progress", "shop_panel", "banner", "banner_text")]
 script = ExtResource("s_wave")
@@ -235,15 +245,17 @@ bullet_scene = ExtResource("p_bullet")
 shoot_sound = ExtResource("a_shot")
 shoot_volume = 0.1
 dash_cooldown = 1.0
+dash_sound = ExtResource("a_dash")
 dash_icon = NodePath("../UI/DashIcon")
 dash_cooldown_text = NodePath("../UI/DashIcon/DashCooldownText")
 nuke_icon = NodePath("../UI/NukeIcon")
 nuke_cooldown_text = NodePath("../UI/NukeIcon/NukeCooldownText")
 nuke_flash = NodePath("../UI/NukeFlash")
 nuke_effect = ExtResource("p_death_effect")
-nuke_sound = ExtResource("a_enemy_death")
+nuke_sound = ExtResource("a_nuke")
 barrier_icon = NodePath("../UI/BarrierIcon")
 barrier_cooldown_text = NodePath("../UI/BarrierIcon/BarrierCooldownText")
+barrier_sound = ExtResource("a_barrier")
 
 [node name="Visual" type="Node2D" parent="Player" unique_id=2130435828]
 
@@ -261,6 +273,7 @@ shape = SubResource("player_shape")
 
 [node name="Health" type="Node" parent="Player" unique_id=288893415 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("s_health")
+damage_sound = ExtResource("a_damage")
 health_bar = NodePath("../../UI/Healthbar")
 fill_textures = Array[Texture2D]([SubResource("health_bar"), SubResource("health_bar_mid"), SubResource("health_bar_low")])
 
@@ -271,6 +284,12 @@ saber_scene = ExtResource("p_saber")
 [node name="LightningCaster" type="Node2D" parent="Player" unique_id=392622246]
 script = ExtResource("s_lightning")
 spark_scene = ExtResource("p_spark")
+strike_sound = ExtResource("a_lightning")
+
+[node name="BoomerangThrower" type="Node2D" parent="Player" unique_id=1840273915]
+script = ExtResource("s_boomerang")
+boomerang_scene = ExtResource("p_boomerang")
+throw_sound = ExtResource("a_boomerang")
 
 [node name="DashTrail" type="Line2D" parent="Player" unique_id=1565581710]
 z_index = -1
@@ -952,6 +971,7 @@ script = ExtResource("s_shop")
 columns = NodePath("Frame/Columns")
 gold_text = NodePath("Frame/Gold/GoldText")
 next_wave_button = NodePath("Frame/NextWaveButton")
+buy_sound = ExtResource("a_buy")
 
 [node name="Frame" type="Panel" parent="UI/ShopPanel" unique_id=1906654605]
 layout_mode = 1

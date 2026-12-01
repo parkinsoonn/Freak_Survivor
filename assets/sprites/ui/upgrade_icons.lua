@@ -401,6 +401,73 @@ local reach = bolt()
 ring(reach, 7.2, 8.2, "b", function(a) return math.floor(a / 30) % 2 == 0 end)
 ICONS.yildirim_menzil = reach
 
+-- Bumerang: weapons/boomerang.lua'daki gövdenin aynısı (sağ alt boş kalır, damgalar oraya oturur)
+local function boomerang()
+  local g = UI.grid(S, S)
+  for y = 0, S - 1 do
+    for x = 0, S - 1 do
+      local dx, dy = 14 - (x + 0.5), 14 - (y + 0.5)
+      if dx > 0 and dy > 0 then
+        local d = math.sqrt(dx * dx + dy * dy)
+        local a = math.deg(math.atan(dy, dx))
+        local taper = math.max(0, 1 - math.min(a, 90 - a) / 25)
+        if d >= 7 + taper * 2.2 and d <= 10.6 then
+          g[y][x] = (d > 9.4) and "n" or "N"
+          if math.abs(a - 45) < 5 then g[y][x] = (d > 9.4) and "y" or "o" end
+        end
+      end
+    end
+  end
+  return UI.outline(g, "k")
+end
+ICONS.bumerang = boomerang()
+ICONS.bumerang_adet = stamp(boomerang(), PLUS)
+ICONS.bumerang_hiz = stamp(boomerang(), HOURGLASS)
+
+local far = boomerang()
+ring(far, 7.2, 8.2, "b", function(a) return math.floor(a / 30) % 2 == 0 end)
+ICONS.bumerang_menzil = far
+
+local grow = boomerang()
+for _, p in ipairs({ { 0, 0 }, { 1, 0 }, { 2, 0 }, { 0, 1 }, { 0, 2 }, { 15, 15 }, { 14, 15 }, { 13, 15 }, { 15, 14 }, { 15, 13 } }) do
+  UI.set(grow, p[1], p[2], "y")
+end
+ICONS.bumerang_boyut = grow
+
+-- Evrim kategorisi: yukarı altın ok + iki yanda mavi parıltı
+ICONS.evrim = UI.art({
+  "................",
+  ".......kk.......",
+  "......kyyk......",
+  ".....kywyyk.....",
+  "....kywyyyok....",
+  "...kywyyyyyok...",
+  "..kywyyyyyyyok..",
+  "..kkkkywyokkkk..",
+  ".....kywyok.....",
+  "..b..kywyok..b..",
+  ".bwb.kywyok.bwb.",
+  "..b..kywyok..b..",
+  ".....kooOOk.....",
+  ".....kkkkkk.....",
+  "................",
+  "................",
+})
+
+-- Evrimler mevcut ikonların renk değiştirilmiş kopyaları (+ mini şimşek damgası)
+local function recolor(g, map)
+  local r = UI.grid(g.w, g.h)
+  for y = 0, g.h - 1 do
+    for x = 0, g.w - 1 do r[y][x] = map[g[y][x]] or g[y][x] end
+  end
+  return r
+end
+local MINI_BOLT = { "..kkkk", ".kcyyk", "kcyykk", "kkcyyk", ".kcyk.", "kcyk..", "kok...", "kk...." }
+
+ICONS.plazma_mermi = recolor(ICONS.mermi_hizi, { o = "p", O = "P", y = "w", S = "P" })
+ICONS.firtina_kilici = stamp(recolor(ICONS.isin_kilici, { p = "b", P = "B" }), MINI_BOLT)
+ICONS.simsek_bumerang = stamp(recolor(ICONS.bumerang, { n = "b", N = "B", y = "w", o = "c" }), MINI_BOLT)
+
 local ORDER = {
   "karakter", "tabanca", "isin_kilici",
   "hiz", "can", "yaricap", "kalp", "dash",
@@ -408,6 +475,8 @@ local ORDER = {
   "kilic_adedi", "donus_hizi", "kilic_boyutu", "yorunge",
   "yetenek", "bariyer_sure", "bariyer_bekleme", "bomba_bekleme",
   "yildirim", "zincir", "yildirim_hiz", "yildirim_menzil",
+  "bumerang", "bumerang_adet", "bumerang_hiz", "bumerang_menzil", "bumerang_boyut",
+  "evrim", "plazma_mermi", "firtina_kilici", "simsek_bumerang",
 }
 
 -- Tek satır: her ikon kendi tag'i değil, "icons" tag'inin bir karesi (JSON'da icons_<i>)

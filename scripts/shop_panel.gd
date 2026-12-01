@@ -4,6 +4,7 @@ extends Control
 # Kartlar Upgrades.LIST'ten kurulur: yeni geliştirme eklemek için sadece veri değişir.
 
 const Upgrades = preload("res://scripts/upgrades.gd")
+const Characters = preload("res://scripts/characters.gd")
 const TintButton = preload("res://scripts/tint_button.gd")
 const ICON_SHEET = preload("res://assets/sprites/ui/upgrade_icons_sheet.png")
 const CARD_SHEET = preload("res://assets/sprites/ui/upgrade_card_sheet_x4.png")
@@ -25,6 +26,7 @@ const BUTTON_FRAME_TIME := 0.15
 @export var columns: HBoxContainer
 @export var gold_text: Label
 @export var next_wave_button: TextureButton
+@export var buy_sound: AudioStream
 
 var _upgrades := Upgrades.new()
 var _cards: Array[Dictionary] = []
@@ -77,6 +79,16 @@ func _ready() -> void:
 	if not _tabs.is_empty():
 		_select_tab(0)
 
+	# Seçilen karakterin başlangıç silahları bedava; sahne yüklenirken çalışır, silah 1. dalgadan aktif
+	for id: String in Characters.find(Settings.character).start_upgrades:
+		var upgrade := Upgrades.find(id)
+		_upgrades.grant(upgrade)
+		_apply(upgrade)
+
+
+func _apply(upgrade: Dictionary) -> void:
+	owner.get_node(upgrade.target).call(upgrade.method, upgrade.amount)
+
 
 func _process(delta: float) -> void:
 	if not visible:
@@ -119,7 +131,8 @@ func _buy(upgrade: Dictionary, card: Dictionary) -> void:
 		return
 
 	_game_manager.spend_gold(price)
-	get_tree().current_scene.get_node(upgrade.target).call(upgrade.method, upgrade.amount)
+	if buy_sound: _game_manager.play_sound(buy_sound, 0.3)
+	_apply(upgrade)
 
 	_count_gold(old_gold, _game_manager.gold)
 	_flash(card)
@@ -137,7 +150,12 @@ func _refresh() -> void:
 		card.level.text = (tr("Sv %d/%d") % [level, upgrade.max_level]) if upgrade.max_level > 0 else (tr("Sv %d") % level)
 		card.price.text = "MAX" if maxed else str(_upgrades.cost(upgrade))
 		card.coin.visible = not maxed
-		card.desc.text = (tr("Önce %s al") % tr(_name_of(upgrade.requires))) if _upgrades.is_locked(upgrade) else tr(upgrade.desc)
+		card.desc.text = tr(upgrade.desc)
+		if _upgrades.is_locked(upgrade):
+			if upgrade.has("requires_max"):
+				card.desc.text = tr("Önce %s ve %s max") % upgrade.requires_max.map(func(id): return tr(_name_of(id)))
+			else:
+				card.desc.text = tr("Önce %s al") % tr(_name_of(upgrade.requires))
 		card.button.disabled = not buyable
 		card.button.add_theme_stylebox_override("disabled", _style_max if maxed else _style_disabled)
 		card.content.modulate.a = 1.0 if buyable or maxed else 0.45

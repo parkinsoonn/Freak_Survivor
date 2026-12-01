@@ -7,6 +7,8 @@ enum Difficulty { EASY, NORMAL, HARD }
 # 1 Unity birimi = 64 piksel; Unity'deki tüm mesafe/hız değerleri bununla çarpılır
 const UNIT := 64.0
 
+const Characters = preload("res://scripts/characters.gd")
+
 const SAVE_PATH := "user://settings.cfg"
 
 var difficulty: Difficulty = Difficulty.NORMAL:
@@ -38,6 +40,12 @@ var language := "tr":
 		TranslationServer.set_locale(value)
 		_save()
 
+## Ana menüde seçilen karakter (Characters.LIST id)
+var character := "asker":
+	set(value):
+		character = value
+		_save()
+
 
 func _ready() -> void:
 	_add_inputs()
@@ -51,6 +59,7 @@ func _ready() -> void:
 		best_wave = config.get_value("game", "best_wave", 0)
 		var saved: String = config.get_value("game", "language", default_language)
 		language = saved if saved in LANGUAGES else default_language
+		character = Characters.find(config.get_value("game", "character", "asker")).id # Bilinmeyen id → asker
 	else:
 		volume = 1.0
 		language = default_language
@@ -62,6 +71,7 @@ func _save() -> void:
 	config.set_value("game", "volume", volume)
 	config.set_value("game", "language", language)
 	config.set_value("game", "best_wave", best_wave)
+	config.set_value("game", "character", character)
 	config.save(SAVE_PATH)
 
 

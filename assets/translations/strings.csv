@@ -20,8 +20,10 @@ ZOR,ZOR,HARD
 Sv %d/%d,Sv %d/%d,Lv %d/%d
 Sv %d,Sv %d,Lv %d
 Önce %s al,Önce %s al,Unlock %s first
+Önce %s ve %s max,Önce %s ve %s max,Max %s and %s first
 Karakter,Karakter,Character
 Tabanca,Tabanca,Pistol
+Tabancayı açar,Tabancayı açar,Unlocks the pistol
 Işın Kılıcı,Işın Kılıcı,Lightsaber
 Hareket Hızı,Hareket Hızı,Move Speed
 Hareket hızı +0.5,Hareket hızı +0.5,Move speed +0.5
@@ -61,3 +63,23 @@ Yıldırım,Yıldırım,Lightning
 Çakma aralığı -0.25 sn,Çakma aralığı -0.25 sn,Strike delay -0.25 s
 Menzil,Menzil,Range
 Yıldırım menzili +1,Yıldırım menzili +1,Lightning range +1
+Bumerang,Bumerang,Boomerang
+"Bumerangı açar, sonra +1 bumerang","Bumerangı açar, sonra +1 bumerang","Unlocks it, then +1 boomerang"
+Atış Aralığı,Atış Aralığı,Throw Rate
+Atış aralığı -0.3 sn,Atış aralığı -0.3 sn,Throw delay -0.3 s
+Bumerang menzili +1,Bumerang menzili +1,Boomerang range +1
+Bumerang Boyutu,Bumerang Boyutu,Boomerang Size
+Bumerang boyutu +%20,Bumerang boyutu +%20,Boomerang size +20%
+Evrim,Evrim,Evolution
+Plazma Mermi,Plazma Mermi,Plasma Bullet
+Mermiler 3 düşmanı deler,Mermiler 3 düşmanı deler,Bullets pierce 3 enemies
+Fırtına Kılıcı,Fırtına Kılıcı,Storm Saber
+Kılıç vuruşu 2 düşmana seker,Kılıç vuruşu 2 düşmana seker,Saber hits chain to 2 enemies
+Şimşek Bumerangı,Şimşek Bumerangı,Thunder Boomerang
+Bumerang vuruşu 2 düşmana seker,Bumerang vuruşu 2 düşmana seker,Boomerang hits chain to 2 enemies
+Asker,Asker,Soldier
+Işın Keşişi,Işın Keşişi,Saber Monk
+Büyücü,Büyücü,Wizard
+Dengeli. Tabancayla başlar.,Dengeli. Tabancayla başlar.,Balanced. Starts with a pistol.
++1 can. Işın kılıcıyla başlar.,+1 can. Işın kılıcıyla başlar.,+1 health. Starts with the lightsaber.
+"-1 can, hızlı. Yıldırımla başlar.","-1 can, hızlı. Yıldırımla başlar.","-1 health, fast. Starts with lightning."

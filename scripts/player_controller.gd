@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+const Characters = preload("res://scripts/characters.gd")
+
 @export_group("Hareket Ayarları")
 @export var move_speed := 5.0
 
@@ -16,6 +18,8 @@ extends RigidBody2D
 
 @export var bullet_speed := 20.0 # birim/sn
 @export var bullet_size := 1.0 # Sprite + collider ölçeği
+var bullet_pierce := 0 # Plazma Mermi evrimi
+var pistol_unlocked := false # Asker dışındakiler marketten alana kadar ateş edemez
 
 @export var bullet_scene: PackedScene
 @export var shoot_sound: AudioStream
@@ -25,6 +29,7 @@ extends RigidBody2D
 @export var dash_speed := 18.0
 @export var dash_duration := 0.2
 @export var dash_cooldown := 1.5
+@export var dash_sound: AudioStream
 
 @export_group("Dash UI Ayarları")
 @export var dash_icon: TextureRect
@@ -43,6 +48,7 @@ extends RigidBody2D
 @export var barrier_cooldown := 15.0
 @export var barrier_icon: TextureRect
 @export var barrier_cooldown_text: Label
+@export var barrier_sound: AudioStream
 
 var _movement := Vector2.ZERO
 var _next_fire_time := 0.0
@@ -75,6 +81,21 @@ var _camera: Node
 
 func _enter_tree() -> void:
 	add_to_group("player")
+	_apply_character()
+
+
+# Çocukların _ready'sinden önce çalışır: Health, max_health'i değişmiş haliyle can olarak kurar
+func _apply_character() -> void:
+	var character := Characters.find(Settings.character)
+	var sprite: Sprite2D = $Visual/Sprite
+	sprite.texture = character.texture
+	sprite.region_enabled = character.region.has_area()
+	sprite.region_rect = character.region
+	sprite.scale = Vector2.ONE * character.scale
+	$Visual/FirePoint.position = character.fire_point
+	for path: String in character.stats:
+		for property: String in character.stats[path]:
+			get_node(path).set(property, character.stats[path][property])
 
 
 func _ready() -> void:
@@ -110,7 +131,7 @@ func _process(delta: float) -> void:
 	if not fire_held:
 		_fire_locked = false
 
-	if fire_held and not _fire_locked and _clock >= _next_fire_time:
+	if pistol_unlocked and fire_held and not _fire_locked and _clock >= _next_fire_time:
 		_shoot()
 		_next_fire_time = _clock + fire_rate
 
@@ -179,6 +200,7 @@ func _start_dash() -> void:
 		_dash_direction = -_aim_direction()
 
 	_dash_trail.emitting = true
+	if dash_sound and _game_manager: _game_manager.play_sound(dash_sound, 0.25)
 
 
 func _end_dash() -> void:
@@ -199,7 +221,7 @@ func _perform_nuke() -> void:
 
 	# Tek tek ses/sarsıntı yerine tek büyük patlama
 	if _camera: _camera.trigger_shake(0.5, 0.6)
-	if nuke_sound and _game_manager: _game_manager.play_sound(nuke_sound, 0.1)
+	if nuke_sound and _game_manager: _game_manager.play_sound(nuke_sound, 0.4)
 	if nuke_effect:
 		var fx: Node2D = nuke_effect.instantiate()
 		fx.global_position = global_position
@@ -219,6 +241,7 @@ func _start_barrier() -> void:
 	_barrier_cooldown_timer = barrier_cooldown
 	_health.is_invincible = true
 	if _camera: _camera.trigger_shake(0.15, 0.2)
+	if barrier_sound and _game_manager: _game_manager.play_sound(barrier_sound, 0.3)
 
 	_shield.visible = true
 	_shield.play()
@@ -264,6 +287,10 @@ func increase_pickup_radius(amount: float) -> void:
 	_pickup_shape.shape.radius = pickup_radius * Settings.UNIT
 
 
+func unlock_pistol(_amount: int) -> void:
+	pistol_unlocked = true
+
+
 func add_bullet(amount: int) -> void:
 	bullet_count += amount
 
@@ -294,6 +321,10 @@ func decrease_barrier_cooldown(amount: float) -> void:
 
 func decrease_nuke_cooldown(amount: float) -> void:
 	nuke_cooldown = maxf(nuke_cooldown - amount, 20.0)
+
+
+func evolve_plasma_bullet(amount: int) -> void:
+	bullet_pierce = amount
 
 
 func set_dash_ui_visibility(shown: bool) -> void:
@@ -334,6 +365,9 @@ func _shoot() -> void:
 		bullet.direction = _aim_direction().rotated(deg_to_rad(offset))
 		bullet.speed = bullet_speed
 		bullet.scale = Vector2.ONE * bullet_size
+		if bullet_pierce > 0:
+			bullet.pierce = bullet_pierce
+			bullet.modulate = Color(1.3, 0.6, 2.2) # Mor plazma
 		bullet.rotation = bullet.direction.angle() + PI / 2.0
 		get_parent().add_child(bullet)
 

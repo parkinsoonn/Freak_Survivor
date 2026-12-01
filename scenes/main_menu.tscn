@@ -35,7 +35,7 @@ region = Rect2(200, 72, 48, 48)
 
 [node name="MainMenu" type="Node" unique_id=605167557]
 
-[node name="MenuManager" type="Node" parent="." unique_id=1885633020 node_paths=PackedStringArray("volume_slider", "speaker_button", "music", "difficulty_text", "language_text", "best_wave_text", "dev_wave_selector", "dev_wave_text")]
+[node name="MenuManager" type="Node" parent="." unique_id=1885633020 node_paths=PackedStringArray("volume_slider", "speaker_button", "music", "difficulty_text", "language_text", "best_wave_text", "dev_wave_selector", "dev_wave_text", "character_portrait", "character_text", "character_desc")]
 script = ExtResource("s_menu")
 volume_slider = NodePath("../UI/Canvas/VolumeSlider")
 speaker_button = NodePath("../UI/Canvas/SpeakerButton")
@@ -47,6 +47,9 @@ language_text = NodePath("../UI/Canvas/LanguageButton")
 best_wave_text = NodePath("../UI/Canvas/BestWave")
 dev_wave_selector = NodePath("../UI/Canvas/DevWaveSelector")
 dev_wave_text = NodePath("../UI/Canvas/DevWaveSelector/Label")
+character_portrait = NodePath("../UI/Canvas/CharacterSelector/Portrait")
+character_text = NodePath("../UI/Canvas/CharacterSelector/Label")
+character_desc = NodePath("../UI/Canvas/CharacterSelector/Desc")
 
 [node name="MenuBGM" type="AudioStreamPlayer" parent="." unique_id=2008875310]
 stream = ExtResource("a_music")
@@ -146,6 +149,69 @@ offset_bottom = 88.0
 theme_type_variation = &"DangerButton"
 text = "ÇIKIŞ"
 script = ExtResource("s_tint")
+
+[node name="CharacterSelector" type="Control" parent="UI/Canvas" unique_id=1873402291]
+anchors_preset = 0
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="PrevButton" type="Button" parent="UI/Canvas/CharacterSelector" unique_id=1402395817]
+layout_mode = 0
+offset_left = -192.0
+offset_top = 32.0
+offset_right = -128.0
+offset_bottom = 96.0
+theme_type_variation = &"IconButton"
+icon = SubResource("glyph_left")
+icon_alignment = 1
+script = ExtResource("s_tint")
+
+[node name="Portrait" type="TextureRect" parent="UI/Canvas/CharacterSelector" unique_id=1590236824]
+layout_mode = 0
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 128.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextButton" type="Button" parent="UI/Canvas/CharacterSelector" unique_id=760311925]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 192.0
+offset_bottom = 96.0
+theme_type_variation = &"IconButton"
+icon = SubResource("glyph_right")
+icon_alignment = 1
+script = ExtResource("s_tint")
+
+[node name="Label" type="Label" parent="UI/Canvas/CharacterSelector" unique_id=1148305660]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = -320.0
+offset_top = 136.0
+offset_right = 320.0
+offset_bottom = 196.0
+theme_override_colors/font_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+theme_override_font_sizes/font_size = 48
+text = "ASKER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desc" type="Label" parent="UI/Canvas/CharacterSelector" unique_id=318466902]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = -480.0
+offset_top = 196.0
+offset_right = 480.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+theme_override_font_sizes/font_size = 32
+text = "Dengeli. Tabancayla başlar."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SpeakerButton" type="Button" parent="UI/Canvas" unique_id=574917705]
 layout_mode = 0
@@ -249,3 +315,5 @@ vertical_alignment = 2
 [connection signal="pressed" from="UI/Canvas/LanguageButton" to="MenuManager" method="toggle_language"]
 [connection signal="pressed" from="UI/Canvas/DevWaveSelector/PrevButton" to="MenuManager" method="change_dev_wave" binds= [-1]]
 [connection signal="pressed" from="UI/Canvas/DevWaveSelector/NextButton" to="MenuManager" method="change_dev_wave" binds= [1]]
+[connection signal="pressed" from="UI/Canvas/CharacterSelector/PrevButton" to="MenuManager" method="change_character" binds= [-1]]
+[connection signal="pressed" from="UI/Canvas/CharacterSelector/NextButton" to="MenuManager" method="change_character" binds= [1]]

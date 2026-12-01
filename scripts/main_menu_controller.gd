@@ -1,5 +1,7 @@
 extends Node
 
+const Characters = preload("res://scripts/characters.gd")
+
 @export_group("Ayarlar")
 @export var volume_slider: Range
 ## Ses butonu; glifi ses kapalıyken sound_off_icon olur
@@ -11,6 +13,11 @@ extends Node
 
 @export_group("Zorluk")
 @export var difficulty_text: Label
+
+@export_group("Karakter")
+@export var character_portrait: TextureRect
+@export var character_text: Label
+@export var character_desc: Label
 
 @export_group("Dil")
 @export var language_text: Button
@@ -43,6 +50,7 @@ func _ready() -> void:
 
 	_update_difficulty_text()
 	_update_language_text()
+	_update_character()
 
 	# Dışa aktarılan oyunda "editor" özelliği yok; seçici hiç görünmez ve normal oyun 1. dalgadan başlar
 	if dev_wave_selector:
@@ -68,6 +76,24 @@ func toggle_language() -> void:
 	Settings.language = languages[(languages.find(Settings.language) + 1) % languages.size()]
 	_update_language_text()
 	_update_difficulty_text()
+	_update_character()
+
+
+func change_character(direction: int) -> void:
+	var index := Characters.LIST.find(Characters.find(Settings.character))
+	Settings.character = Characters.LIST[(index + direction + Characters.LIST.size()) % Characters.LIST.size()].id
+	_update_character()
+
+
+func _update_character() -> void:
+	var character := Characters.find(Settings.character)
+	if character_portrait:
+		var portrait := AtlasTexture.new()
+		portrait.atlas = character.texture
+		portrait.region = character.region
+		character_portrait.texture = portrait
+	if character_text: character_text.text = tr(character.name).to_upper()
+	if character_desc: character_desc.text = tr(character.desc)
 
 
 func _update_language_text() -> void:

@@ -17,8 +17,8 @@ extends Node
 @export var mini_boss_every := 5
 
 @export_group("Büyük Boss")
-@export var boss_scene: PackedScene
-## Her kaçıncı wave'in ilk çeyreğinde boss çıkar
+@export var boss_scenes: Array[PackedScene] = []
+## Her kaçıncı wave'in ilk çeyreğinde boss çıkar; boss_scenes sırayla döner (10 Ucube, 20 Rahip, 30 Ucube...)
 @export var boss_every := 10
 ## Belirme animasyonu görünsün diye oyuncuya daha yakın çıkar (birim)
 @export var boss_spawn_radius := 7.0
@@ -27,6 +27,7 @@ var _timer := 0.0
 var _wave_time := 0.0
 var _boss_time := -1.0 # Bu wave'de golemin çıkacağı an; -1 = yok
 var _big_boss_time := -1.0
+var _big_boss_scene: PackedScene
 var _player: Node2D
 var _start_interval := 0.0
 var _pool: Array[PackedScene] = [] # Bu dalgada çıkabilecek düşmanlar
@@ -54,8 +55,17 @@ func start_wave(wave: int, duration: float) -> void:
 	_timer = 0.0
 	_wave_time = 0.0
 	_boss_time = duration / 2.0 if wave % mini_boss_every == 0 else -1.0
-	_big_boss_time = duration / 4.0 if wave % boss_every == 0 else -1.0
+	_big_boss_scene = boss_for_wave(wave, boss_every, boss_scenes)
+	_big_boss_time = duration / 4.0 if _big_boss_scene else -1.0
 	set_process(true)
+
+
+# Bu dalganın büyük boss'u; boss dalgası değilse null
+@warning_ignore("integer_division")
+static func boss_for_wave(wave: int, every: int, scenes: Array[PackedScene]) -> PackedScene:
+	if scenes.is_empty() or wave <= 0 or wave % every != 0:
+		return null
+	return scenes[(wave / every - 1) % scenes.size()]
 
 
 func stop() -> void:
@@ -73,7 +83,7 @@ func _process(delta: float) -> void:
 		_spawn(mini_boss_scene)
 		_boss_time = -1.0
 	if _big_boss_time >= 0.0 and _wave_time >= _big_boss_time:
-		_spawn(boss_scene, boss_spawn_radius)
+		_spawn(_big_boss_scene, boss_spawn_radius)
 		_big_boss_time = -1.0
 
 
