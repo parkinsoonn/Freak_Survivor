@@ -32,6 +32,8 @@ var attack_anims := {
 ## Atom bombası boss'u öldürmez, canının bu oranını götürür
 @export var nuke_damage_ratio := 0.25
 @export var intro_sound: AudioStream
+## Boss barında görünen isim (çeviri anahtarı)
+@export var display_name := "UCUBE YIĞINI"
 
 var max_health := 0
 

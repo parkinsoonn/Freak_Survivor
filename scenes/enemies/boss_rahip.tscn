@@ -21,6 +21,7 @@ gold_reward = 80
 bullet_scene = ExtResource("3")
 blast_scene = ExtResource("4")
 intro_sound = ExtResource("5")
+display_name = "GÖLGE RAHİP"
 summon_scenes = Array[PackedScene]([ExtResource("6")])
 
 [node name="Visual" type="Node2D" parent="."]
