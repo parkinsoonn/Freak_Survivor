@@ -1,13 +1,14 @@
 extends "res://scripts/enemy_controller.gd"
 
-# Büyük boss "Ucube Yığını" (boss_ucube.aseprite). Yerden belirir, yürür ve attack_interval'de bir ATTACKS sırasıyla saldırır:
+# Büyük boss "Ucube Yığını" (boss_ucube.aseprite). Yerden belirir, yürür ve attack_interval'de bir attacks sırasıyla saldırır:
 # slam = etrafına halka mermi, burst = oyuncuya seri hızlı mermi, beam = oyuncuya yelpaze mermi,
 # spiral = dönen mermi yağmuru, blasts = oyuncunun ayağına art arda yer patlaması.
 # Canı yarıya inince öfkelenir (enrage): hızlanır, daha sık ve daha çok saldırır.
 # Animasyon ya da seri saldırı sürerken (belirme/saldırı/öfke) yürümez.
+# Başka boss'lar (priest_boss.gd) _init'te attacks/attack_anims'i değiştirir, _do_attack/_volley_shot/_on_enrage'i genişletir.
 
-const ATTACKS: Array[StringName] = [&"slam", &"burst", &"beam", &"spiral", &"blasts"]
-const ATTACK_ANIMS := {
+var attacks: Array[StringName] = [&"slam", &"burst", &"beam", &"spiral", &"blasts"]
+var attack_anims := {
 	&"slam": &"attack_slam", &"burst": &"attack_beam", &"beam": &"attack_beam",
 	&"spiral": &"attack_slam", &"blasts": &"attack_slam",
 }
@@ -15,6 +16,8 @@ const ATTACK_ANIMS := {
 @export var bullet_scene: PackedScene
 @export var blast_scene: PackedScene
 @export var attack_interval := 4.0
+## Saldırı animasyonunun vuruş karesi
+@export var hit_frame := 3
 @export var ring_bullets := 12
 @export var beam_bullets := 3
 @export_group("Seri saldırılar")
@@ -80,9 +83,9 @@ func _process(delta: float) -> void:
 	_attack_timer -= delta
 	if _attack_timer <= 0.0:
 		_busy = true
-		_attack = ATTACKS[_attack_index]
-		_attack_index = (_attack_index + 1) % ATTACKS.size()
-		_sprite.play(ATTACK_ANIMS[_attack])
+		_attack = attacks[_attack_index]
+		_attack_index = (_attack_index + 1) % attacks.size()
+		_sprite.play(attack_anims[_attack])
 
 
 func take_hit() -> bool:
@@ -105,6 +108,12 @@ func _check_enrage() -> void:
 		return
 	_phase2 = true
 	_busy = true
+	_on_enrage()
+	_sprite.play(&"enrage")
+
+
+# Öfke fazının değerleri (alt sınıf kendi değerleriyle ezer)
+func _on_enrage() -> void:
 	speed *= 1.4
 	attack_interval *= 0.6
 	ring_bullets = 18
@@ -112,14 +121,18 @@ func _check_enrage() -> void:
 	burst_bullets = 11
 	spiral_arms = 3
 	blast_count = 6
-	_sprite.play(&"enrage")
 
 
-# Saldırının vuruş karesinde (3.) mermiler çıkar ya da seri saldırı başlar
+# Saldırının vuruş karesinde (hit_frame) mermiler çıkar ya da seri saldırı başlar
 func _on_frame_changed() -> void:
-	if _sprite.frame != 3 or _sprite.animation != ATTACK_ANIMS.get(_attack):
+	if _sprite.frame != hit_frame or _sprite.animation != attack_anims.get(_attack):
 		return
-	match _attack:
+	_do_attack(_attack)
+	_volley_wait = 0.0
+
+
+func _do_attack(attack: StringName) -> void:
+	match attack:
 		&"slam":
 			var offset := randf() * TAU
 			for i in ring_bullets:
@@ -135,11 +148,19 @@ func _on_frame_changed() -> void:
 			_spiral_angle = randf() * TAU
 		&"blasts":
 			_volley_left = blast_count
-	_volley_wait = 0.0
 
 
 func _volley_step() -> void:
-	match _attack:
+	_volley_shot(_attack)
+	_volley_left -= 1
+	# Animasyon seriden önce bittiyse boss beklemedeydi; seri bitince yürümeye döner
+	if _volley_left == 0 and _sprite.animation in [&"idle", &"idle_p2"]:
+		_finish_attack()
+
+
+# Serinin tek atışı; _volley_wait'i sonraki atışa kalan süreye ayarlar
+func _volley_shot(attack: StringName) -> void:
+	match attack:
 		&"burst": # Her mermide yeniden nişan alır
 			_shoot((_player.global_position - global_position).normalized(), 12.0)
 			_volley_wait = burst_step
@@ -151,10 +172,6 @@ func _volley_step() -> void:
 		&"blasts":
 			_blast(_player.global_position)
 			_volley_wait = blast_step
-	_volley_left -= 1
-	# Animasyon seriden önce bittiyse boss beklemedeydi; seri bitince yürümeye döner
-	if _volley_left == 0 and _sprite.animation in [&"idle", &"idle_p2"]:
-		_finish_attack()
 
 
 func _on_animation_finished() -> void:

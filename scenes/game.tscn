@@ -15,6 +15,7 @@
 [ext_resource type="SpriteFrames" uid="uid://b2eu3ynbcowb" path="res://assets/sprites/map/decor_frames.tres" id="f_decor"]
 [ext_resource type="SpriteFrames" uid="uid://tcwcr1csembq" path="res://assets/sprites/merchant/merchant_frames.tres" id="f_merchant"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_ucube.tscn" id="p_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_rahip.tscn" id="p_boss_rahip"]
 [ext_resource type="PackedScene" path="res://scenes/boomerang.tscn" id="p_boomerang"]
 [ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="p_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/death_effect.tscn" id="p_death_effect"]
@@ -222,7 +223,7 @@ min_spawn_interval = 0.3
 spawn_radius = 23.0
 mini_boss_scene = ExtResource("p_golem")
 mini_boss_every = 3
-boss_scene = ExtResource("p_boss")
+boss_scenes = Array[PackedScene]([ExtResource("p_boss"), ExtResource("p_boss_rahip")])
 
 [node name="WaveManager" type="Node" parent="." unique_id=1423100723 node_paths=PackedStringArray("spawner", "wave_text", "wave_progress", "shop_panel", "banner", "banner_text")]
 script = ExtResource("s_wave")
