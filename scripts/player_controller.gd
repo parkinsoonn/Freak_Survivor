@@ -25,6 +25,7 @@ extends RigidBody2D
 @export var dash_speed := 18.0
 @export var dash_duration := 0.2
 @export var dash_cooldown := 1.5
+@export var dash_sound: AudioStream
 
 @export_group("Dash UI Ayarları")
 @export var dash_icon: TextureRect
@@ -43,6 +44,7 @@ extends RigidBody2D
 @export var barrier_cooldown := 15.0
 @export var barrier_icon: TextureRect
 @export var barrier_cooldown_text: Label
+@export var barrier_sound: AudioStream
 
 var _movement := Vector2.ZERO
 var _next_fire_time := 0.0
@@ -179,6 +181,7 @@ func _start_dash() -> void:
 		_dash_direction = -_aim_direction()
 
 	_dash_trail.emitting = true
+	if dash_sound and _game_manager: _game_manager.play_sound(dash_sound, 0.25)
 
 
 func _end_dash() -> void:
@@ -199,7 +202,7 @@ func _perform_nuke() -> void:
 
 	# Tek tek ses/sarsıntı yerine tek büyük patlama
 	if _camera: _camera.trigger_shake(0.5, 0.6)
-	if nuke_sound and _game_manager: _game_manager.play_sound(nuke_sound, 0.1)
+	if nuke_sound and _game_manager: _game_manager.play_sound(nuke_sound, 0.4)
 	if nuke_effect:
 		var fx: Node2D = nuke_effect.instantiate()
 		fx.global_position = global_position
@@ -219,6 +222,7 @@ func _start_barrier() -> void:
 	_barrier_cooldown_timer = barrier_cooldown
 	_health.is_invincible = true
 	if _camera: _camera.trigger_shake(0.15, 0.2)
+	if barrier_sound and _game_manager: _game_manager.play_sound(barrier_sound, 0.3)
 
 	_shield.visible = true
 	_shield.play()

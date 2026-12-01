@@ -7,6 +7,7 @@ extends Node2D
 @export var interval := 2.0
 @export var chains := 3 # İlk hedef dahil vurulan düşman sayısı
 @export var strike_range := 5.0 # birim: oyuncudan ilk hedefe ve sekmeler arası en uzak mesafe
+@export var strike_sound: AudioStream
 
 var _unlocked := false
 var _timer := 0.0
@@ -49,6 +50,7 @@ func _process(delta: float) -> void:
 		points.append(enemy.global_position)
 		_spawn_spark(enemy.global_position)
 	_draw_bolt(points)
+	if strike_sound: _game_manager.play_sound(strike_sound, 0.2)
 	for enemy in targets:
 		_game_manager.hit_enemy(enemy)
 

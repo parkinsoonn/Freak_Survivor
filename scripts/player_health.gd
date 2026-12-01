@@ -7,6 +7,7 @@ var current_health := 0
 
 ## Hasar aldıktan sonra tekrar hasar alınmayan süre (saniye)
 @export var hit_invincibility_duration := 0.5
+@export var damage_sound: AudioStream
 var _invincible_timer := 0.0
 
 @export_group("UI Ayarları")
@@ -48,6 +49,7 @@ func take_damage(damage_amount: int) -> void:
 
 	current_health = clampi(current_health - damage_amount, 0, max_health)
 	_update_health_ui()
+	if damage_sound and _game_manager: _game_manager.play_sound(damage_sound, 0.3)
 
 	if current_health <= 0:
 		if _game_manager:

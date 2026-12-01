@@ -28,6 +28,7 @@ const ATTACK_ANIMS := {
 @export_group("")
 ## Atom bombası boss'u öldürmez, canının bu oranını götürür
 @export var nuke_damage_ratio := 0.25
+@export var intro_sound: AudioStream
 
 var max_health := 0
 
@@ -55,6 +56,8 @@ func _ready() -> void:
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_sprite.frame_changed.connect(_on_frame_changed)
 	_sprite.play(&"spawn")
+	var game_manager := get_tree().get_first_node_in_group("game_manager")
+	if intro_sound and game_manager: game_manager.play_sound(intro_sound, 0.5)
 
 
 func _physics_process(delta: float) -> void:

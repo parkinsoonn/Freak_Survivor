@@ -25,6 +25,7 @@ const BUTTON_FRAME_TIME := 0.15
 @export var columns: HBoxContainer
 @export var gold_text: Label
 @export var next_wave_button: TextureButton
+@export var buy_sound: AudioStream
 
 var _upgrades := Upgrades.new()
 var _cards: Array[Dictionary] = []
@@ -119,6 +120,7 @@ func _buy(upgrade: Dictionary, card: Dictionary) -> void:
 		return
 
 	_game_manager.spend_gold(price)
+	if buy_sound: _game_manager.play_sound(buy_sound, 0.3)
 	get_tree().current_scene.get_node(upgrade.target).call(upgrade.method, upgrade.amount)
 
 	_count_gold(old_gold, _game_manager.gold)

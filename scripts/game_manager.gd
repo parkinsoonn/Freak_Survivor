@@ -48,6 +48,7 @@ var _run_time := 0.0
 var _player: Node
 var _camera: Node
 var _wave_manager: Node
+var _last_sound_msec := {} # AudioStream → son çalınma (ms), play_sound throttle'ı için
 
 
 func _enter_tree() -> void:
@@ -250,8 +251,14 @@ func set_hud_visibility(is_visible: bool) -> void:
 	_player.set_dash_ui_visibility(is_visible)
 
 
-# Unity'deki AudioSource.PlayClipAtPoint karşılığı; pause'da da çalar
-func play_sound(stream: AudioStream, volume: float) -> void:
+# Unity'deki AudioSource.PlayClipAtPoint karşılığı; pause'da da çalar.
+# min_interval_ms > 0: aynı ses bu süre dolmadan tekrar çalmaz (altın/kılıç gibi sık sesler üst üste binmesin)
+func play_sound(stream: AudioStream, volume: float, min_interval_ms := 0) -> void:
+	if min_interval_ms > 0:
+		var now := Time.get_ticks_msec()
+		if now - _last_sound_msec.get(stream, -min_interval_ms) < min_interval_ms:
+			return
+		_last_sound_msec[stream] = now
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
 	player.volume_linear = volume
