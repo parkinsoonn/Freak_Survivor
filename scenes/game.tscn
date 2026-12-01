@@ -438,7 +438,7 @@ stretch_margin_bottom = 8
 texture_under = SubResource("timer_bar_empty")
 texture_progress = SubResource("timer_bar_fill")
 
-[node name="BossBar" type="Control" parent="UI" unique_id=1796910388 node_paths=PackedStringArray("bar")]
+[node name="BossBar" type="Control" parent="UI" unique_id=1796910388 node_paths=PackedStringArray("bar", "name_label")]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -451,6 +451,7 @@ grow_horizontal = 2
 mouse_filter = 2
 script = ExtResource("s_boss_bar")
 bar = NodePath("Bar")
+name_label = NodePath("Name")
 
 [node name="Name" type="Label" parent="UI/BossBar" unique_id=2093318005]
 z_index = 1
