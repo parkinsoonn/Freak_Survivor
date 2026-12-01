@@ -73,7 +73,8 @@ func _teleport() -> void:
 func _summon() -> void:
 	if summon_scenes.is_empty():
 		return
-	_summons = _summons.filter(func(n: Node) -> bool: return is_instance_valid(n) and not n.is_queued_for_deletion())
+	# Parametre tipsiz: silinmiş düşman Node'a çevrilemez; filter tipsiz dizi döndüğü için assign
+	_summons.assign(_summons.filter(func(n) -> bool: return is_instance_valid(n) and not n.is_queued_for_deletion()))
 	var count := mini(summon_count, max_summons - _summons.size())
 	var offset := randf() * TAU
 	for i in count:
