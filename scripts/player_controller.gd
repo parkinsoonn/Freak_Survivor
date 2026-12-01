@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+const Characters = preload("res://scripts/characters.gd")
+
 @export_group("Hareket Ayarları")
 @export var move_speed := 5.0
 
@@ -78,6 +80,21 @@ var _camera: Node
 
 func _enter_tree() -> void:
 	add_to_group("player")
+	_apply_character()
+
+
+# Çocukların _ready'sinden önce çalışır: Health, max_health'i değişmiş haliyle can olarak kurar
+func _apply_character() -> void:
+	var character := Characters.find(Settings.character)
+	var sprite: Sprite2D = $Visual/Sprite
+	sprite.texture = character.texture
+	sprite.region_enabled = character.region.has_area()
+	sprite.region_rect = character.region
+	sprite.scale = Vector2.ONE * character.scale
+	$Visual/FirePoint.position = character.fire_point
+	for path: String in character.stats:
+		for property: String in character.stats[path]:
+			get_node(path).set(property, character.stats[path][property])
 
 
 func _ready() -> void:

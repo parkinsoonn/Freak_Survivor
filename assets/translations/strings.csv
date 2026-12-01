@@ -76,3 +76,9 @@ Fırtına Kılıcı,Fırtına Kılıcı,Storm Saber
 Kılıç vuruşu 2 düşmana seker,Kılıç vuruşu 2 düşmana seker,Saber hits chain to 2 enemies
 Şimşek Bumerangı,Şimşek Bumerangı,Thunder Boomerang
 Bumerang vuruşu 2 düşmana seker,Bumerang vuruşu 2 düşmana seker,Boomerang hits chain to 2 enemies
+Asker,Asker,Soldier
+Şövalye,Şövalye,Knight
+Büyücü,Büyücü,Wizard
+Dengeli. Tabancayla başlar.,Dengeli. Tabancayla başlar.,Balanced. Starts with a pistol.
+"+1 can, yavaş atış. Işın kılıcıyla başlar.","+1 can, yavaş atış. Işın kılıcıyla başlar.","+1 health, slow fire. Starts with a lightsaber."
+"-1 can, hızlı. Yıldırımla başlar.","-1 can, hızlı. Yıldırımla başlar.","-1 health, fast. Starts with lightning."

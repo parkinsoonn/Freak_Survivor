@@ -4,6 +4,7 @@ extends Control
 # Kartlar Upgrades.LIST'ten kurulur: yeni geliştirme eklemek için sadece veri değişir.
 
 const Upgrades = preload("res://scripts/upgrades.gd")
+const Characters = preload("res://scripts/characters.gd")
 const TintButton = preload("res://scripts/tint_button.gd")
 const ICON_SHEET = preload("res://assets/sprites/ui/upgrade_icons_sheet.png")
 const CARD_SHEET = preload("res://assets/sprites/ui/upgrade_card_sheet_x4.png")
@@ -78,6 +79,16 @@ func _ready() -> void:
 	if not _tabs.is_empty():
 		_select_tab(0)
 
+	# Seçilen karakterin başlangıç silahları bedava; sahne yüklenirken çalışır, silah 1. dalgadan aktif
+	for id: String in Characters.find(Settings.character).start_upgrades:
+		var upgrade := Upgrades.find(id)
+		_upgrades.grant(upgrade)
+		_apply(upgrade)
+
+
+func _apply(upgrade: Dictionary) -> void:
+	owner.get_node(upgrade.target).call(upgrade.method, upgrade.amount)
+
 
 func _process(delta: float) -> void:
 	if not visible:
@@ -121,7 +132,7 @@ func _buy(upgrade: Dictionary, card: Dictionary) -> void:
 
 	_game_manager.spend_gold(price)
 	if buy_sound: _game_manager.play_sound(buy_sound, 0.3)
-	get_tree().current_scene.get_node(upgrade.target).call(upgrade.method, upgrade.amount)
+	_apply(upgrade)
 
 	_count_gold(old_gold, _game_manager.gold)
 	_flash(card)

@@ -160,5 +160,10 @@ func buy(upgrade: Dictionary, gold: int) -> int:
 	if not can_buy(upgrade, gold):
 		return -1
 	var price := cost(upgrade)
-	levels[upgrade.id] = level(upgrade) + 1
+	grant(upgrade)
 	return price
+
+
+# Altın ve kilit kontrolü olmadan +1 seviye (karakterin başlangıç silahı)
+func grant(upgrade: Dictionary) -> void:
+	levels[upgrade.id] = level(upgrade) + 1
