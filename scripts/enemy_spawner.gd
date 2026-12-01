@@ -61,10 +61,10 @@ func start_wave(wave: int, duration: float) -> void:
 
 
 # Bu dalganın büyük boss'u; boss dalgası değilse null
-@warning_ignore("integer_division")
 static func boss_for_wave(wave: int, every: int, scenes: Array[PackedScene]) -> PackedScene:
 	if scenes.is_empty() or wave <= 0 or wave % every != 0:
 		return null
+	@warning_ignore("integer_division") # Kasıtlı: kaçıncı boss dalgası
 	return scenes[(wave / every - 1) % scenes.size()]
 
 
