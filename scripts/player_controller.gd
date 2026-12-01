@@ -16,6 +16,7 @@ extends RigidBody2D
 
 @export var bullet_speed := 20.0 # birim/sn
 @export var bullet_size := 1.0 # Sprite + collider ölçeği
+var bullet_pierce := 0 # Plazma Mermi evrimi
 
 @export var bullet_scene: PackedScene
 @export var shoot_sound: AudioStream
@@ -300,6 +301,10 @@ func decrease_nuke_cooldown(amount: float) -> void:
 	nuke_cooldown = maxf(nuke_cooldown - amount, 20.0)
 
 
+func evolve_plasma_bullet(amount: int) -> void:
+	bullet_pierce = amount
+
+
 func set_dash_ui_visibility(shown: bool) -> void:
 	for control in [dash_icon, dash_cooldown_text, nuke_icon, nuke_cooldown_text, barrier_icon, barrier_cooldown_text]:
 		if control: control.visible = shown
@@ -338,6 +343,9 @@ func _shoot() -> void:
 		bullet.direction = _aim_direction().rotated(deg_to_rad(offset))
 		bullet.speed = bullet_speed
 		bullet.scale = Vector2.ONE * bullet_size
+		if bullet_pierce > 0:
+			bullet.pierce = bullet_pierce
+			bullet.modulate = Color(1.3, 0.6, 2.2) # Mor plazma
 		bullet.rotation = bullet.direction.angle() + PI / 2.0
 		get_parent().add_child(bullet)
 

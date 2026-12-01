@@ -4,6 +4,7 @@ extends RefCounted
 # target: sahne köküne göre node yolu; satın alınınca target.call(method, amount) çağrılır.
 # Fiyat = round(base_cost * cost_growth ^ seviye). max_level 0 = sınırsız.
 # requires: o id en az 1 kez alınmadan bu kayıt alınamaz.
+# requires_max: listedeki her id max seviyeye ulaşmadan bu kayıt alınamaz (silah evrimleri).
 
 # upgrade_icons.png'deki 16x16 karelerin sırası
 const ICONS := [
@@ -14,6 +15,7 @@ const ICONS := [
 	"yetenek", "bariyer_sure", "bariyer_bekleme", "bomba_bekleme",
 	"yildirim", "zincir", "yildirim_hiz", "yildirim_menzil",
 	"bumerang", "bumerang_adet", "bumerang_hiz", "bumerang_menzil", "bumerang_boyut",
+	"evrim", "plazma_mermi", "firtina_kilici", "simsek_bumerang",
 ]
 
 # tab = true: silahlar marketteki tek "Silahlar" sütununda sekme olarak gösterilir
@@ -24,6 +26,7 @@ const CATEGORIES := [
 	{ id = "isin_kilici", name = "Işın Kılıcı", icon = "isin_kilici", tab = true },
 	{ id = "yildirim", name = "Yıldırım", icon = "yildirim", tab = true },
 	{ id = "bumerang", name = "Bumerang", icon = "bumerang", tab = true },
+	{ id = "evrim", name = "Evrim", icon = "evrim", tab = true },
 ]
 
 const LIST := [
@@ -101,6 +104,19 @@ const LIST := [
 	{ id = "boomerang_size", category = "bumerang", name = "Bumerang Boyutu", icon = "bumerang_boyut",
 		desc = "Bumerang boyutu +%20", base_cost = 20, cost_growth = 1.4, max_level = 4, requires = "boomerang",
 		target = "Player/BoomerangThrower", method = "increase_size", amount = 0.2 },
+
+	{ id = "plasma_bullet", category = "evrim", name = "Plazma Mermi", icon = "plazma_mermi",
+		desc = "Mermiler 3 düşmanı deler", base_cost = 120, cost_growth = 1.0, max_level = 1,
+		requires_max = ["bullet_count", "saber"],
+		target = "Player", method = "evolve_plasma_bullet", amount = 3 },
+	{ id = "storm_saber", category = "evrim", name = "Fırtına Kılıcı", icon = "firtina_kilici",
+		desc = "Kılıç vuruşu 2 düşmana seker", base_cost = 140, cost_growth = 1.0, max_level = 1,
+		requires_max = ["saber", "lightning"],
+		target = "Player/SaberOrbit", method = "evolve_storm_saber", amount = 2 },
+	{ id = "thunder_boomerang", category = "evrim", name = "Şimşek Bumerangı", icon = "simsek_bumerang",
+		desc = "Bumerang vuruşu 2 düşmana seker", base_cost = 140, cost_growth = 1.0, max_level = 1,
+		requires_max = ["boomerang", "lightning"],
+		target = "Player/BoomerangThrower", method = "evolve_thunder_boomerang", amount = 2 },
 ]
 
 # Run boyunca alınan seviyeler (id → seviye); kaydedilmez
@@ -120,7 +136,19 @@ func is_max(upgrade: Dictionary) -> bool:
 
 
 func is_locked(upgrade: Dictionary) -> bool:
-	return upgrade.has("requires") and levels.get(upgrade.requires, 0) == 0
+	if upgrade.has("requires") and levels.get(upgrade.requires, 0) == 0:
+		return true
+	for id: String in upgrade.get("requires_max", []):
+		if not is_max(find(id)):
+			return true
+	return false
+
+
+static func find(id: String) -> Dictionary:
+	for upgrade in LIST:
+		if upgrade.id == id:
+			return upgrade
+	return {}
 
 
 func can_buy(upgrade: Dictionary, gold: int) -> bool:

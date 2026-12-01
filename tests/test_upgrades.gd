@@ -42,6 +42,20 @@ func _initialize() -> void:
 	assert(shop.buy(_find("saber"), 9999) > 0)
 	assert(shop.buy(saber_speed, 9999) > 0)
 
+	# Evrim, iki ana geliştirme de max olmadan alınamaz
+	var storm := _find("storm_saber")
+	var lightning := _find("lightning")
+	assert(shop.is_locked(storm) and not shop.can_buy(storm, 9999)) # Kılıç 1/5, yıldırım 0
+	while not shop.is_max(lightning):
+		assert(shop.buy(lightning, 9999) > 0)
+	assert(shop.is_locked(storm) and not shop.can_buy(storm, 9999)) # Sadece yıldırım max
+	while not shop.is_max(_find("saber")):
+		assert(shop.buy(_find("saber"), 9999) > 0)
+	assert(not shop.is_locked(storm) and shop.can_buy(storm, 9999))
+	assert(shop.buy(storm, 9999) > 0 and shop.is_max(storm))
+	var thunder := _find("thunder_boomerang")
+	assert(shop.is_locked(thunder) and not shop.can_buy(thunder, 9999)) # Sadece yıldırım max
+
 	# Her kaydın hedef metodu sahnede var
 	var game: Node = load("res://scenes/game.tscn").instantiate()
 	for upgrade in Upgrades.LIST:
@@ -52,6 +66,7 @@ func _initialize() -> void:
 	# Marketteki her yazının İngilizce çevirisi var
 	var english := TranslationServer.get_translation_object("en")
 	var texts: Array = Upgrades.CATEGORIES.map(func(c): return c.name)
+	texts.append_array(["Önce %s al", "Önce %s ve %s max"])
 	for upgrade in Upgrades.LIST:
 		texts.append_array([upgrade.name, upgrade.desc])
 	for text in texts:

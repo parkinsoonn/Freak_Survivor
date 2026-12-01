@@ -20,6 +20,7 @@ ZOR,ZOR,HARD
 Sv %d/%d,Sv %d/%d,Lv %d/%d
 Sv %d,Sv %d,Lv %d
 Önce %s al,Önce %s al,Unlock %s first
+Önce %s ve %s max,Önce %s ve %s max,Max %s and %s first
 Karakter,Karakter,Character
 Tabanca,Tabanca,Pistol
 Işın Kılıcı,Işın Kılıcı,Lightsaber
@@ -68,3 +69,10 @@ Atış aralığı -0.3 sn,Atış aralığı -0.3 sn,Throw delay -0.3 s
 Bumerang menzili +1,Bumerang menzili +1,Boomerang range +1
 Bumerang Boyutu,Bumerang Boyutu,Boomerang Size
 Bumerang boyutu +%20,Bumerang boyutu +%20,Boomerang size +20%
+Evrim,Evrim,Evolution
+Plazma Mermi,Plazma Mermi,Plasma Bullet
+Mermiler 3 düşmanı deler,Mermiler 3 düşmanı deler,Bullets pierce 3 enemies
+Fırtına Kılıcı,Fırtına Kılıcı,Storm Saber
+Kılıç vuruşu 2 düşmana seker,Kılıç vuruşu 2 düşmana seker,Saber hits chain to 2 enemies
+Şimşek Bumerangı,Şimşek Bumerangı,Thunder Boomerang
+Bumerang vuruşu 2 düşmana seker,Bumerang vuruşu 2 düşmana seker,Boomerang hits chain to 2 enemies

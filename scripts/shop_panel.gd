@@ -139,7 +139,12 @@ func _refresh() -> void:
 		card.level.text = (tr("Sv %d/%d") % [level, upgrade.max_level]) if upgrade.max_level > 0 else (tr("Sv %d") % level)
 		card.price.text = "MAX" if maxed else str(_upgrades.cost(upgrade))
 		card.coin.visible = not maxed
-		card.desc.text = (tr("Önce %s al") % tr(_name_of(upgrade.requires))) if _upgrades.is_locked(upgrade) else tr(upgrade.desc)
+		card.desc.text = tr(upgrade.desc)
+		if _upgrades.is_locked(upgrade):
+			if upgrade.has("requires_max"):
+				card.desc.text = tr("Önce %s ve %s max") % upgrade.requires_max.map(func(id): return tr(_name_of(id)))
+			else:
+				card.desc.text = tr("Önce %s al") % tr(_name_of(upgrade.requires))
 		card.button.disabled = not buyable
 		card.button.add_theme_stylebox_override("disabled", _style_max if maxed else _style_disabled)
 		card.content.modulate.a = 1.0 if buyable or maxed else 0.45

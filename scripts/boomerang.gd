@@ -8,6 +8,7 @@ extends Area2D
 @export var lifetime := 8.0 # Oyuncuya yetişemezse güvenlik süresi
 
 var direction := Vector2.RIGHT
+var chain_count := 0 # Şimşek Bumerangı: her vuruşta bu kadar düşmana yıldırım seker
 
 var _returning := false
 var _travelled := 0.0
@@ -55,4 +56,5 @@ func _on_body_entered(body: Node) -> void:
 	if _game_manager == null or not body.is_in_group("enemy") or _hit.has(body):
 		return
 	_hit.append(body)
-	_game_manager.hit_enemy(body)
+	if _game_manager.hit_enemy(body) and chain_count > 0:
+		get_tree().get_first_node_in_group("lightning_caster").chain_from(body, chain_count)

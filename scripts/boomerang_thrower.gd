@@ -10,6 +10,8 @@ extends Node2D
 @export var size := 1.0 # Bumerang ölçeği
 @export var throw_sound: AudioStream
 
+var chain_count := 0 # Şimşek Bumerangı evrimi
+
 var _unlocked := false
 var _timer := 0.0
 var _game_manager: Node
@@ -38,6 +40,10 @@ func increase_size(amount: float) -> void:
 	size += amount
 
 
+func evolve_thunder_boomerang(amount: int) -> void:
+	chain_count = amount
+
+
 func _process(delta: float) -> void:
 	if not _unlocked:
 		return
@@ -57,6 +63,9 @@ func _process(delta: float) -> void:
 		boomerang.direction = global_position.direction_to(targets[i].global_position) if i < targets.size() else first.rotated(TAU * i / count)
 		boomerang.travel_range = throw_range
 		boomerang.scale = Vector2.ONE * size
+		if chain_count > 0:
+			boomerang.chain_count = chain_count
+			boomerang.modulate = Color(0.6, 0.9, 1.8) # Mavi şimşek
 		get_tree().current_scene.add_child(boomerang) # Oyuncuyla birlikte kaymasın
 	if throw_sound: _game_manager.play_sound(throw_sound, 0.2)
 
