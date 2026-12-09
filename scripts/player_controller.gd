@@ -200,7 +200,7 @@ func _start_dash() -> void:
 		_dash_direction = -_aim_direction()
 
 	_dash_trail.emitting = true
-	if dash_sound and _game_manager: _game_manager.play_sound(dash_sound, 0.25)
+	if dash_sound and _game_manager: _game_manager.play_sound(dash_sound, 0.4)
 
 
 func _end_dash() -> void:
