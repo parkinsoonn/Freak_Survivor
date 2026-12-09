@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_bullet.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ground_blast.tscn" id="4"]
 [ext_resource type="AudioStream" uid="uid://bbtyth8ocm1r1" path="res://assets/audio/sfx/boss_intro.ogg" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/boss_ucube_theme.mp3" id="m_boss"]
 
 [sub_resource type="CircleShape2D" id="shape"]
 radius = 72.0
@@ -20,6 +21,7 @@ gold_reward = 50
 bullet_scene = ExtResource("3")
 blast_scene = ExtResource("4")
 intro_sound = ExtResource("5")
+boss_music = ExtResource("m_boss")
 
 [node name="Visual" type="Node2D" parent="."]
 

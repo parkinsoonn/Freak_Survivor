@@ -32,6 +32,8 @@ var attack_anims := {
 ## Atom bombası boss'u öldürmez, canının bu oranını götürür
 @export var nuke_damage_ratio := 0.25
 @export var intro_sound: AudioStream
+## Boss doğunca çalan, wave bitene kadar süren müzik
+@export var boss_music: AudioStream
 ## Boss barında görünen isim (çeviri anahtarı)
 @export var display_name := "UCUBE YIĞINI"
 
@@ -63,6 +65,7 @@ func _ready() -> void:
 	_sprite.play(&"spawn")
 	var game_manager := get_tree().get_first_node_in_group("game_manager")
 	if intro_sound and game_manager: game_manager.play_sound(intro_sound, 0.5)
+	if boss_music and game_manager: game_manager.play_boss_music(boss_music)
 
 
 func _physics_process(delta: float) -> void:

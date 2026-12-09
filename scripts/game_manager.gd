@@ -49,6 +49,7 @@ var _player: Node
 var _camera: Node
 var _wave_manager: Node
 var _last_sound_msec := {} # AudioStream → son çalınma (ms), play_sound throttle'ı için
+var _normal_music: AudioStream # Boss müziği bitince geri dönülen oyun müziği
 
 
 func _enter_tree() -> void:
@@ -71,6 +72,7 @@ func _ready() -> void:
 
 	if music:
 		(music.stream as AudioStreamMP3).loop = true # Müzik hiç bitmesin
+		_normal_music = music.stream
 
 	# Ana menüyle aynı kaydedilmiş ses ayarı
 	if volume_slider:
@@ -184,6 +186,22 @@ func show_game_over() -> void:
 			play_sound(game_over_sound, music.volume_linear)
 
 	get_tree().paused = true
+
+
+# Boss doğunca kendi müziği çalar; wave bitene kadar sürer
+func play_boss_music(stream: AudioStream) -> void:
+	if music == null or stream == null:
+		return
+	(stream as AudioStreamMP3).loop = true
+	music.stream = stream
+	music.play()
+
+
+func stop_boss_music() -> void:
+	if music == null or music.stream == _normal_music:
+		return
+	music.stream = _normal_music
+	music.play()
 
 
 func restart_game() -> void:

@@ -3,14 +3,14 @@
 [ext_resource type="AudioStream" uid="uid://bc0jrhv220d3a" path="res://assets/audio/sfx/barrier.ogg" id="a_barrier"]
 [ext_resource type="AudioStream" uid="uid://td5febh3ou4g" path="res://assets/audio/sfx/boomerang.ogg" id="a_boomerang"]
 [ext_resource type="AudioStream" uid="uid://5h2oohg5cokt" path="res://assets/audio/sfx/buy.ogg" id="a_buy"]
-[ext_resource type="AudioStream" uid="uid://bs4c3spk1y2li" path="res://assets/audio/damage_taken.mp3" id="a_damage"]
-[ext_resource type="AudioStream" uid="uid://bo3svk86odup" path="res://assets/audio/sfx/dash.ogg" id="a_dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/damage_soft.mp3" id="a_damage"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dash_soft.mp3" id="a_dash"]
 [ext_resource type="AudioStream" uid="uid://dqb3td6rvkrvv" path="res://assets/audio/enemy_death.mp3" id="a_enemy_death"]
 [ext_resource type="AudioStream" uid="uid://ckyqkptskdven" path="res://assets/audio/death.mp3" id="a_game_over"]
 [ext_resource type="AudioStream" uid="uid://du1b4i2x7vpbk" path="res://assets/audio/sfx/lightning.ogg" id="a_lightning"]
-[ext_resource type="AudioStream" uid="uid://vdtxa3vrfkkh" path="res://assets/audio/bg_music.mp3" id="a_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/bg_music_v2.mp3" id="a_music"]
 [ext_resource type="AudioStream" uid="uid://bnnfxg4017gc6" path="res://assets/audio/sfx/nuke.ogg" id="a_nuke"]
-[ext_resource type="AudioStream" uid="uid://buh1nuysfoowx" path="res://assets/audio/gun_shot.mp3" id="a_shot"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gun_soft.mp3" id="a_shot"]
 [ext_resource type="SpriteFrames" uid="uid://bejl4di0xm3f7" path="res://assets/sprites/skills/barrier_frames.tres" id="f_barrier"]
 [ext_resource type="SpriteFrames" uid="uid://b2eu3ynbcowb" path="res://assets/sprites/map/decor_frames.tres" id="f_decor"]
 [ext_resource type="SpriteFrames" uid="uid://tcwcr1csembq" path="res://assets/sprites/merchant/merchant_frames.tres" id="f_merchant"]
@@ -243,7 +243,7 @@ script = ExtResource("s_player")
 fire_rate = 0.2
 bullet_scene = ExtResource("p_bullet")
 shoot_sound = ExtResource("a_shot")
-shoot_volume = 0.1
+shoot_volume = 0.35
 dash_cooldown = 1.0
 dash_sound = ExtResource("a_dash")
 dash_icon = NodePath("../UI/DashIcon")
@@ -342,12 +342,14 @@ texture_progress = SubResource("health_bar")
 [node name="Heart" type="TextureRect" parent="UI/Healthbar" unique_id=977235697]
 z_index = 1
 layout_mode = 0
-offset_left = -36.0
-offset_top = -4.0
-offset_right = 8.0
-offset_bottom = 36.0
+offset_left = -47.0
+offset_top = -14.0
+offset_right = 19.0
+offset_bottom = 46.0
+pivot_offset = Vector2(33, 30)
 mouse_filter = 2
 texture = SubResource("heart")
+expand_mode = 1
 
 [node name="StatsPanel" type="NinePatchRect" parent="UI" unique_id=707476515]
 offset_left = 1648.0
