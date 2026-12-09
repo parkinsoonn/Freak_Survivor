@@ -89,6 +89,7 @@ func _play_banner() -> void:
 func _end_wave() -> void:
 	state = State.CLEANUP
 	spawner.stop()
+	_game_manager.stop_boss_music()
 
 	# Kalan moblar ölüm efektiyle silinir; skor ve altın vermez
 	for enemy in get_tree().get_nodes_in_group("enemy"):
