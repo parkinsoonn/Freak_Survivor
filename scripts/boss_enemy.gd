@@ -34,6 +34,11 @@ var attack_anims := {
 @export var intro_sound: AudioStream
 ## Boss doğunca çalan, wave bitene kadar süren müzik
 @export var boss_music: AudioStream
+## Boss öldürülünce boss müziğinin yerine bir kez çalan zafer jingle'ı
+@export var defeat_sound: AudioStream
+## Ölünce gold_reward'a ek olarak etrafa saçılan altınlar
+@export var bonus_coins := 20
+@export var bonus_coin_value := 5
 ## Boss barında görünen isim (çeviri anahtarı)
 @export var display_name := "UCUBE YIĞINI"
 
@@ -97,6 +102,10 @@ func take_hit() -> bool:
 	var dead: bool = super()
 	if dead:
 		_spawn_corpse()
+		var game_manager := get_tree().get_first_node_in_group("game_manager")
+		if game_manager:
+			game_manager.drop_bonus_gold(global_position, bonus_coins, bonus_coin_value)
+			game_manager.play_boss_victory(defeat_sound)
 	else:
 		_check_enrage()
 	return dead

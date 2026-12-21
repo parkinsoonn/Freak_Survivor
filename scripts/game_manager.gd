@@ -50,6 +50,7 @@ var _camera: Node
 var _wave_manager: Node
 var _last_sound_msec := {} # AudioStream → son çalınma (ms), play_sound throttle'ı için
 var _normal_music: AudioStream # Boss müziği bitince geri dönülen oyun müziği
+var _victory_music: AudioStream # Boss ölünce bir kez çalan zafer jingle'ı
 
 
 func _enter_tree() -> void:
@@ -198,10 +199,49 @@ func play_boss_music(stream: AudioStream) -> void:
 
 
 func stop_boss_music() -> void:
-	if music == null or music.stream == _normal_music:
+	# Zafer jingle'ı çalıyorsa kesilmez; bitince kendisi normal müziğe döner
+	if music == null or music.stream == _normal_music or music.stream == _victory_music:
 		return
 	music.stream = _normal_music
 	music.play()
+
+
+# Boss ölünce boss müziği yerine jingle bir kez çalar, ardından normal oyun müziği devam eder
+func play_boss_victory(stream: AudioStream) -> void:
+	if music == null or stream == null:
+		stop_boss_music()
+		return
+	(stream as AudioStreamMP3).loop = false
+	_victory_music = stream
+	music.stream = stream
+	music.play()
+	if not music.finished.is_connected(_on_victory_finished):
+		music.finished.connect(_on_victory_finished, CONNECT_ONE_SHOT)
+
+
+func _on_victory_finished() -> void:
+	if music.stream == _victory_music:
+		music.stream = _normal_music
+		music.play()
+
+
+# Boss ölünce etrafa saçılan, kısa süre sonra oyuncuya uçan altın yağmuru (wave sonunda yerde kaybolmasın)
+func drop_bonus_gold(position: Vector2, count: int, value: int) -> void:
+	if gold_scene == null:
+		return
+	var coins: Array[Node2D] = []
+	for i in count:
+		var coin: Node2D = gold_scene.instantiate()
+		coin.value = value
+		_spawn(coin, position)
+		var target := position + Vector2.from_angle(randf() * TAU) * randf_range(1.5, 3.0) * Settings.UNIT
+		create_tween().tween_property(coin, "position", target, 0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		coins.append(coin)
+
+	await get_tree().create_timer(0.7, false).timeout
+	for coin in coins:
+		if is_instance_valid(coin) and _player:
+			coin.attract(_player)
 
 
 func restart_game() -> void:
